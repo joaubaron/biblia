@@ -1,6 +1,6 @@
 const CACHE = 'biblia-v2';
 const BASE = ['./', './index.html', './acf.json'];
-const EXTRAS = ['./nvi.json', './aa.json'];
+const EXTRAS = ['./arc.json', './nvi.json', './aa.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
