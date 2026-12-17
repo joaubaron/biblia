@@ -364,16 +364,22 @@ const selCap = $('capitulo');
 const selVers = $('versiculo');
 
 // Estado salvo no aparelho
-let est = { vs: ['acf'], l: 0, c: 0, fs: 19 };
+let est = { vs: ['arc'], l: 0, c: 0, fs: 19 };
 try {
-  const salvo = JSON.parse(localStorage.getItem('biblia-estado-2'));
-  if (salvo) est = Object.assign(est, salvo);
+  const salvo = JSON.parse(localStorage.getItem('biblia-estado-3'));
+  if (salvo) {
+    est = Object.assign(est, salvo);
+  } else {
+    // Quem já usava o app mantém livro, capítulo e letra, e passa para a ARC 1911
+    const antigo = JSON.parse(localStorage.getItem('biblia-estado-2'));
+    if (antigo) est = Object.assign(est, antigo, { vs: ['arc'] });
+  }
 } catch (e) {}
 est.vs = ORDEM.filter((v) => Array.isArray(est.vs) && est.vs.includes(v));
-if (!est.vs.length) est.vs = ['acf'];
+if (!est.vs.length) est.vs = ['arc'];
 
 function salvar() {
-  try { localStorage.setItem('biblia-estado-2', JSON.stringify(est)); } catch (e) {}
+  try { localStorage.setItem('biblia-estado-3', JSON.stringify(est)); } catch (e) {}
 }
 
 // Carrega o arquivo da versão (uma vez só)
