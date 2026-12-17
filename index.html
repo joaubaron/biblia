@@ -481,6 +481,39 @@ nav button { min-height: 40px; }
 body { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 #copiar { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 body:has(#copiar:not([hidden])) { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+
+/* ===== TEXTO EM PRIMEIRO LUGAR ===== */
+/* cabeçalho mais compacto (ele rola junto com a página e some ao ler) */
+header { gap: 6px; padding-top: calc(env(safe-area-inset-top, 0px) + 6px); padding-bottom: 8px; }
+.marca { font-size: 1.1rem; }
+.letra button { min-height: 34px; }
+.dois button { min-height: 34px; padding: 4px; font-size: 0.95rem; }
+input[type="search"], select { min-height: 38px; padding-top: 6px; padding-bottom: 6px; }
+#painel summary { min-height: 38px; padding: 7px 14px; }
+.tres label { font-size: 0.64rem; margin-bottom: 1px; }
+
+/* título do capítulo vira uma faixa fina fixa no topo */
+h1 {
+  margin: 0 -16px;
+  padding: 5px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--suave);
+  letter-spacing: 0.02em;
+}
+
+/* área de leitura maior e mais confortável */
+main { max-width: 44rem; padding: 0 16px 8px; }
+.texto { padding-top: 6px; line-height: 1.7; }
+.v { padding: 6px 10px; scroll-margin-top: 40px; }
+.v:has(.tag) { padding: 10px 12px; margin-bottom: 8px; }
+
+/* barra de baixo bem fina */
+nav { padding: 4px var(--lado); gap: 6px; }
+nav button { min-height: 36px; padding: 4px 8px; font-size: 0.88rem; }
+body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+#copiar { bottom: calc(54px + env(safe-area-inset-bottom, 0px)); min-height: 40px; }
+body:has(#copiar:not([hidden])) { padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
 </style>
 </head>
 <body>
