@@ -3,152 +3,308 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F5E5B">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9EEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151F1C" media="(prefers-color-scheme: dark)">
 <title>Bíblia</title>
 <style>
 :root {
-  --fundo: #EEF1EC;
-  --painel: #E2E8E1;
-  --texto: #1F2A24;
-  --suave: #5B6B63;
-  --cor: #1F5E5B;
+  color-scheme: light dark;
+  --fundo: #F6F7F4;
+  --painel: #E9EEE9;
+  --cartao: #FFFFFF;
+  --texto: #18241F;
+  --suave: #566760;
+  --cor: #17595A;
   --cor-texto: #FFFFFF;
-  --linha: #C9D3CA;
-  --acf: #1F5E5B;
-  --nvi: #8A5A14;
+  --ouro: #8F5F0E;
+  --realce: rgba(143, 95, 14, 0.13);
+  --linha: #D2DBD4;
+  --seta: #7B8C83;
+  --acf: #17595A;
+  --nvi: #A3452A;
   --aa: #5A4B8A;
+  --leitura: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --lado: max(14px, calc((100% - 42rem) / 2 + 18px));
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #141A17;
-    --painel: #1D2621;
-    --texto: #E4EBE5;
-    --suave: #9AABA1;
-    --cor: #5FB3AC;
-    --cor-texto: #10201E;
-    --linha: #2C3A33;
-    --acf: #5FB3AC;
-    --nvi: #E0A85A;
-    --aa: #B3A3E8;
+    --fundo: #0E1513;
+    --painel: #151F1C;
+    --cartao: #1B2823;
+    --texto: #E7EEE9;
+    --suave: #9DB0A6;
+    --cor: #6CC4B8;
+    --cor-texto: #0B1C19;
+    --ouro: #E2B15C;
+    --realce: rgba(226, 177, 92, 0.15);
+    --linha: #28372F;
+    --seta: #8FA399;
+    --acf: #6CC4B8;
+    --nvi: #F0997B;
+    --aa: #B9AAEC;
   }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
+  min-height: 100vh;
   background: var(--fundo);
   color: var(--texto);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  -webkit-text-size-adjust: 100%;
 }
+
+/* ---------- Topo ---------- */
 header {
   background: var(--painel);
   border-bottom: 1px solid var(--linha);
-  padding: 10px 12px 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) var(--lado) 14px;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
-label, .rotulo { display: block; font-size: 0.8rem; color: var(--suave); margin-bottom: 3px; }
-.dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.tres { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 8px; }
-.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-select {
-  width: 100%;
-  font: inherit;
-  font-size: 1rem;
-  padding: 10px 6px;
-  color: var(--texto);
+.topo { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.marca { font-family: var(--leitura); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.01em; }
+.letra { display: flex; gap: 6px; }
+.letra button { min-width: 46px; min-height: 40px; padding: 0 10px; font-weight: 700; }
+#menos { font-size: 0.9rem; }
+#mais { font-size: 1.2rem; }
+
+label, .rotulo {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--suave);
+  margin-bottom: 5px;
+}
+
+/* Antigo / Novo */
+.dois {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
   background: var(--fundo);
   border: 1px solid var(--linha);
-  border-radius: 8px;
+  border-radius: 13px;
 }
+.dois button {
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px;
+  font-weight: 500;
+}
+.dois button[aria-pressed="true"] {
+  background: var(--cor);
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+/* Versões */
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.chips button {
+  min-height: 54px;
+  padding: 8px 6px;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  text-align: center;
+  background: var(--cartao);
+  border-radius: 12px;
+}
+.chips button[aria-pressed="true"] {
+  border-color: var(--cor);
+  box-shadow: inset 0 0 0 1px var(--cor);
+  color: var(--cor);
+  font-weight: 600;
+}
+.chips button[aria-pressed="true"]::before { content: "✓ "; }
+
+/* Livro, capítulo, versículo */
+.tres { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 8px; }
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px 28px 10px 12px;
+  color: var(--texto);
+  background-color: var(--cartao);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237B8C83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+}
+
+/* Botões em geral */
 button {
   font: inherit;
   font-size: 1rem;
-  padding: 11px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--linha);
-  background: var(--fundo);
   color: var(--texto);
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 11px 14px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.chips button { font-size: 0.9rem; line-height: 1.25; padding: 9px 6px; }
-button[aria-pressed="true"] {
-  background: var(--cor);
-  color: var(--cor-texto);
-  border-color: var(--cor);
-  font-weight: 600;
-}
+button:disabled { opacity: 0.4; cursor: default; }
 select:focus-visible, button:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
-main { max-width: 42rem; margin: 0 auto; padding: 20px 18px 8px; }
+
+/* ---------- Leitura ---------- */
+main { max-width: 42rem; margin: 0 auto; padding: 0 18px 8px; }
+
 h1 {
-  font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
-  font-size: 1.7rem;
-  margin: 0 0 6px;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 4;
+  margin: 0 -18px;
+  padding: 12px 18px;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--linha);
+  font-family: var(--leitura);
+  font-size: 1.6rem;
+  line-height: 1.2;
   font-weight: 600;
 }
-.legenda { margin: 0 0 16px; font-size: 0.85rem; color: var(--suave); line-height: 1.5; }
+h1:empty { display: none; }
+
+.legenda {
+  margin: 14px 0 6px;
+  padding: 9px 12px;
+  background: var(--painel);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--suave);
+}
+
 .texto {
-  font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
-  line-height: 1.7;
+  padding-top: 10px;
+  font-family: var(--leitura);
+  line-height: 1.75;
+  hyphens: auto;
+  text-wrap: pretty;
 }
+
 .v {
-  padding: 6px 8px;
-  margin: 0 -8px 4px;
+  margin: 0 -10px 2px;
+  padding: 7px 10px;
   border-left: 3px solid transparent;
-  border-radius: 6px;
-  scroll-margin-top: 12px;
+  border-radius: 10px;
+  scroll-margin-top: 84px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.v.sel { background: var(--painel); border-left-color: var(--cor); }
-.v p { margin: 0 0 0.45em; }
+@media (hover: hover) {
+  .v:hover { background: var(--painel); }
+}
+.v.sel, .v.sel:hover { background: var(--realce); border-left-color: var(--ouro); }
+.v p { margin: 0 0 0.5em; }
 .v p:last-child { margin-bottom: 0; }
+
 .n {
   font-family: system-ui, sans-serif;
-  font-size: 0.65em;
+  font-size: 0.62em;
   font-weight: 700;
-  color: var(--cor);
+  font-variant-numeric: tabular-nums;
+  color: var(--ouro);
   vertical-align: super;
-  margin-right: 4px;
+  margin-right: 5px;
 }
+
+/* Comparando versões: cada versículo vira um cartão, cada versão ganha uma faixa de cor */
+.v:has(.tag) {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  cursor: default;
+}
+.v:has(.tag).sel, .v:has(.tag).sel:hover {
+  background: var(--cartao);
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 1px var(--ouro);
+}
+.v p:has(.t-acf) { --vc: var(--acf); }
+.v p:has(.t-nvi) { --vc: var(--nvi); }
+.v p:has(.t-aa)  { --vc: var(--aa); }
+.v p:has(.tag) {
+  border-left: 3px solid var(--vc);
+  padding-left: 11px;
+  margin-bottom: 0.75em;
+}
+.v p:has(.tag):last-child { margin-bottom: 0; }
 .tag {
   font-family: system-ui, sans-serif;
-  font-size: 0.65em;
+  font-size: 0.64em;
   font-weight: 700;
-  margin-right: 6px;
-  padding: 1px 5px;
-  border-radius: 4px;
+  margin-right: 7px;
+  padding: 1px 8px;
+  border-radius: 999px;
   border: 1px solid currentColor;
   vertical-align: middle;
 }
 .t-acf { color: var(--acf); }
 .t-nvi { color: var(--nvi); }
 .t-aa  { color: var(--aa); }
-.aviso { color: var(--suave); padding: 24px 0; line-height: 1.5; }
+
+.aviso {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 56px 12px;
+  text-align: center;
+  line-height: 1.6;
+  color: var(--suave);
+}
+
+/* ---------- Rodapé de navegação ---------- */
 nav {
   position: fixed;
   left: 0; right: 0; bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  padding: 10px var(--lado) calc(10px + env(safe-area-inset-bottom, 0px));
   background: var(--painel);
   border-top: 1px solid var(--linha);
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  gap: 8px;
-  justify-content: center;
 }
-nav button.principal {
+nav button {
+  flex: 1;
+  min-height: 52px;
+  font-weight: 600;
+  border-radius: 14px;
+}
+#proximo {
   background: var(--cor);
   color: var(--cor-texto);
   border-color: var(--cor);
-  font-weight: 600;
-  flex: 1;
-  max-width: 11rem;
 }
-button:disabled { opacity: 0.4; cursor: default; }
+#anterior::before { content: "‹"; content: "‹" / ""; margin-right: 8px; font-size: 1.4em; line-height: 0; vertical-align: -0.08em; }
+#proximo::after  { content: "›"; content: "›" / ""; margin-left: 8px; font-size: 1.4em; line-height: 0; vertical-align: -0.08em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  button, select, .v { transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+}
 </style>
 </head>
 <body>
 
 <header>
+  <div class="topo">
+    <span class="marca">Bíblia</span>
+    <div class="letra" role="group" aria-label="Tamanho da letra">
+      <button id="menos" type="button" aria-label="Letra menor" title="Letra menor">A−</button>
+      <button id="mais" type="button" aria-label="Letra maior" title="Letra maior">A+</button>
+    </div>
+  </div>
+
   <div class="dois" role="group" aria-label="Testamento">
     <button id="t-at" type="button">Escrituras Hebraicas</button>
     <button id="t-nt" type="button">Escrituras Gregas</button>
@@ -182,10 +338,8 @@ button:disabled { opacity: 0.4; cursor: default; }
 </main>
 
 <nav>
-  <button id="menos" type="button" aria-label="Letra menor">A−</button>
-  <button id="anterior" type="button" class="principal">Anterior</button>
-  <button id="proximo" type="button" class="principal">Próximo</button>
-  <button id="mais" type="button" aria-label="Letra maior">A+</button>
+  <button id="anterior" type="button">Anterior</button>
+  <button id="proximo" type="button">Próximo</button>
 </nav>
 
 <script>
