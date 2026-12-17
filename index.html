@@ -45,7 +45,6 @@ body {
   min-height: 100vh;
   color: var(--texto);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* Espaço para o bloco fixo (nav + rodapé) + botão copiar */
   padding-bottom: calc(200px + env(safe-area-inset-bottom, 0px));
   -webkit-text-size-adjust: 100%;
   background:
@@ -55,13 +54,44 @@ body {
     var(--fundo) fixed;
 }
 
+/* ---------- Capa / Splash ---------- */
+#capa {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fundo);
+  cursor: pointer;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+#capa.oculta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#capa img {
+  max-width: 85vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+@media (prefers-color-scheme: dark) {
+  #capa img {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+  }
+}
+
 /* cores das versões sempre no tom claro */
 .c-acf { --vc: #17595A; } .c-aa { --vc: #5A4B8A; } .c-arc { --vc: #7A5230; }
 .c-blivre { --vc: #2F6B2A; } .c-nvi { --vc: #A3452A; } .c-nbv { --vc: #9A2F62; }
 .c-bpm { --vc: #245C9C; } .c-bdl { --vc: #6B6414; } .c-blt { --vc: #4F5B66; }
 .c-tftp { --vc: #8A2E2E; }
 
-/* ---------- Topo ---------- */
 header {
   background: var(--painel);
   border-bottom: 1px solid var(--linha);
@@ -84,7 +114,6 @@ label, .rotulo {
   margin-bottom: 5px;
 }
 
-/* Antigo / Novo */
 .dois {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -108,7 +137,6 @@ label, .rotulo {
   font-weight: 600;
 }
 
-/* Versões */
 #painel { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; }
 #painel summary { min-height: 48px; padding: 12px 14px; cursor: pointer; font-weight: 600; }
 #chips { padding: 0 10px 10px; max-height: 55vh; overflow-y: auto; }
@@ -133,7 +161,6 @@ label, .rotulo {
   .c-tftp { --vc: #F2A0A0; }
 }
 
-/* Livro, capítulo, versículo */
 .tres { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 8px; }
 select {
   appearance: none;
@@ -152,7 +179,6 @@ select {
   border-radius: 12px;
 }
 
-/* Botões em geral */
 button {
   font: inherit;
   font-size: 1rem;
@@ -167,7 +193,6 @@ button {
 button:disabled { opacity: 0.4; cursor: default; }
 select:focus-visible, button:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
 
-/* ---------- Leitura ---------- */
 main { max-width: 42rem; margin: 0 auto; padding: 0 18px 8px; }
 
 h1 {
@@ -229,7 +254,6 @@ h1:empty { display: none; }
   margin-right: 5px;
 }
 
-/* Comparando versões: cada versículo vira um cartão, cada versão ganha uma faixa de cor */
 .v:has(.tag) {
   margin: 0 0 10px;
   padding: 12px 14px;
@@ -270,7 +294,6 @@ h1:empty { display: none; }
   color: var(--suave);
 }
 
-/* ---------- Bloco fixo inferior (nav + rodapé) ---------- */
 .rodape-fixo {
   position: fixed;
   left: 0;
@@ -310,7 +333,6 @@ nav button {
 #anterior::before { content: "‹"; content: "‹" / ""; margin-right: 5px; font-size: 1.3em; line-height: 0; vertical-align: -0.08em; }
 #proximo::after  { content: "›"; content: "›" / ""; margin-left: 5px; font-size: 1.3em; line-height: 0; vertical-align: -0.08em; }
 
-/* Rodapé de nota */
 .nota {
   position: static;
   margin: 0 auto;
@@ -331,7 +353,6 @@ nav button {
   color: var(--ouro);
 }
 
-/* ---------- Copiar versículo ---------- */
 #copiar {
   position: fixed;
   left: 50%;
@@ -349,7 +370,6 @@ nav button {
 #copiar[hidden] { display: none; }
 body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-inset-bottom, 0px)); }
 
-/* ---------- Modal QR Code ---------- */
 #modal-qr {
   position: fixed;
   inset: 0;
@@ -396,6 +416,16 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
 </style>
 </head>
 <body>
+
+<!-- Tela de capa / splash -->
+<div id="capa" role="button" tabindex="0" aria-label="Toque para abrir as Escrituras">
+  <img src="capa.webp" alt="Capa das Escrituras" onerror="this.onerror=null; this.style.display='none'; document.getElementById('capa-fallback').style.display='flex';">
+  <div id="capa-fallback" style="display:none; flex-direction:column; align-items:center; gap:12px; color:var(--texto); font-family:var(--leitura); text-align:center; padding:32px;">
+    <span style="font-size:2.4rem;">📖</span>
+    <span style="font-size:1.3rem; font-weight:600;">Escrituras Hebraicas e Gregas</span>
+    <span style="font-size:0.9rem; color:var(--suave);">Toque para abrir</span>
+  </div>
+</div>
 
 <header>
   <div class="topo">
@@ -475,14 +505,12 @@ const selLivro = $('livro');
 const selCap = $('capitulo');
 const selVers = $('versiculo');
 
-// Estado salvo no aparelho
 let est = { vs: ['arc'], l: 0, c: 0, fs: 19 };
 try {
   const salvo = JSON.parse(localStorage.getItem('biblia-estado-3'));
   if (salvo) {
     est = Object.assign(est, salvo);
   } else {
-    // Quem já usava o app mantém livro, capítulo e letra, e passa para a ARC 1911
     const antigo = JSON.parse(localStorage.getItem('biblia-estado-2'));
     if (antigo) est = Object.assign(est, antigo, { vs: ['arc'] });
   }
@@ -494,7 +522,6 @@ function salvar() {
   try { localStorage.setItem('biblia-estado-3', JSON.stringify(est)); } catch (e) {}
 }
 
-// Carrega o arquivo da versão (uma vez só)
 const cache = {};
 async function carregar(v) {
   if (cache[v]) return cache[v];
@@ -502,7 +529,7 @@ async function carregar(v) {
     const r = await fetch(v + '.json');
     if (!r.ok) throw new Error('http');
     let t = await r.text();
-    t = t.replace(/^\uFEFF/, ''); // tira o BOM, se houver
+    t = t.replace(/^\uFEFF/, '');
     cache[v] = JSON.parse(t);
     return cache[v];
   } catch (e) {
@@ -560,7 +587,7 @@ function desenharChips() {
       b.setAttribute('aria-pressed', est.vs.includes(v) ? 'true' : 'false');
       b.addEventListener('click', () => {
         if (est.vs.includes(v)) {
-          if (est.vs.length === 1) return; // sempre fica uma marcada
+          if (est.vs.length === 1) return;
           est.vs = est.vs.filter((x) => x !== v);
         } else {
           est.vs = ORDEM.filter((x) => x === v || est.vs.includes(x));
@@ -578,7 +605,6 @@ function desenharChips() {
   $('resumo').textContent = 'Versões: ' + est.vs.map((v) => INFO[v].sigla).join(', ');
 }
 
-// Quantos capítulos o livro tem, olhando todas as versões marcadas
 async function totalCaps(l) {
   const dados = await Promise.all(est.vs.map(carregar));
   return Math.max(0, ...dados.map((d) => d[l].chapters.length));
@@ -594,14 +620,12 @@ function aviso(msg) {
   mostrarCopiar();
 }
 
-// Botão Copiar: só aparece com um versículo marcado
 function mostrarCopiar() {
   const b = $('copiar');
   b.textContent = 'Copiar';
   b.hidden = !document.querySelector('.v.sel');
 }
 
-// Texto com livro, capítulo, versículo e versão
 function textoParaCopiar(el) {
   const ref = LIVROS[est.l] + ' ' + (est.c + 1) + ':' + el.dataset.n;
   const partes = [...el.querySelectorAll('p')].map((p) => {
@@ -648,7 +672,6 @@ async function mostrar(subir, versiculo) {
   const meu = ++pedido;
   aviso('Carregando…');
 
-  // Estes não dependem do arquivo da Bíblia, então já aparecem
   $('t-at').setAttribute('aria-pressed', ehNovo() ? 'false' : 'true');
   $('t-nt').setAttribute('aria-pressed', ehNovo() ? 'true' : 'false');
   desenharChips();
@@ -669,20 +692,18 @@ async function mostrar(subir, versiculo) {
     }
     return;
   }
-  if (meu !== pedido) return; // chegou outro pedido depois deste
+  if (meu !== pedido) return;
 
   const comLivro = dados.find((d) => d[est.l].chapters.length);
   const caps = comLivro ? comLivro[est.l].chapters : [[]];
   if (!caps[est.c]) est.c = 0;
 
-  // Quantos versículos tem o capítulo (usa o maior entre as versões)
   let total = 0;
   dados.forEach((d) => {
     const cap = d[est.l].chapters[est.c] || [];
     if (cap.length > total) total = cap.length;
   });
 
-  // Seletores
   $('t-at').setAttribute('aria-pressed', ehNovo() ? 'false' : 'true');
   $('t-nt').setAttribute('aria-pressed', ehNovo() ? 'true' : 'false');
   desenharChips();
@@ -693,7 +714,6 @@ async function mostrar(subir, versiculo) {
   preencherNumeros(selVers, total, 'Todos');
   selVers.value = versiculo || 0;
 
-  // Título e legenda
   $('titulo').textContent = LIVROS[est.l] + ' ' + (est.c + 1);
   const leg = $('legenda');
   if (est.vs.length > 1) {
@@ -703,7 +723,6 @@ async function mostrar(subir, versiculo) {
     leg.hidden = true;
   }
 
-  // Texto
   const caixa = $('texto');
   caixa.textContent = '';
   caixa.style.fontSize = est.fs + 'px';
@@ -781,7 +800,6 @@ selLivro.addEventListener('change', () => { est.l = +selLivro.value; est.c = 0; 
 selCap.addEventListener('change', () => { est.c = +selCap.value - 1; mostrar(true, 0); });
 selVers.addEventListener('change', () => marcar(+selVers.value, true));
 
-// Tocar num versículo marca ele; tocar de novo desmarca
 $('texto').addEventListener('click', (e) => {
   const v = e.target.closest('.v');
   if (!v) return;
@@ -795,7 +813,6 @@ $('copiar').addEventListener('click', copiar);
 $('anterior').addEventListener('click', anterior);
 $('proximo').addEventListener('click', proximo);
 
-// Modal QR Code
 $('compartilhar').addEventListener('click', () => { $('modal-qr').hidden = false; });
 $('fechar-qr').addEventListener('click', () => { $('modal-qr').hidden = true; });
 $('modal-qr').addEventListener('click', (e) => {
@@ -810,8 +827,23 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') proximo();
 });
 
+// ---------- CAPA / SPLASH ----------
+function fecharCapa() {
+  const capa = $('capa');
+  if (!capa.classList.contains('oculta')) {
+    capa.classList.add('oculta');
+    setTimeout(() => { capa.style.display = 'none'; }, 450);
+  }
+}
+$('capa').addEventListener('click', fecharCapa);
+$('capa').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fecharCapa(); }
+});
+
+// Mostrar conteúdo só depois que a capa for tocada
 mostrar(false, 0);
 
+// PWA: service worker (se existir)
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
