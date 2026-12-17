@@ -72,6 +72,7 @@ button {
   color: var(--texto);
   cursor: pointer;
 }
+.chips button { font-size: 0.9rem; line-height: 1.25; padding: 9px 6px; }
 button[aria-pressed="true"] {
   background: var(--cor);
   color: var(--cor-texto);
@@ -267,8 +268,8 @@ function desenharChips() {
   ORDEM.forEach((v) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = v.toUpperCase();
-    b.title = NOMES[v];
+    b.textContent = NOMES[v];
+    b.title = v.toUpperCase();
     b.setAttribute('aria-pressed', est.vs.includes(v) ? 'true' : 'false');
     b.addEventListener('click', () => {
       if (est.vs.includes(v)) {
