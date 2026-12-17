@@ -1,6 +1,6 @@
 // Service Worker
 // A versão abaixo é trocada sozinha a cada deploy (veja o deploy.yml)
-const CACHE_VERSION = '17.12.2026-1200';
+const CACHE_VERSION = '17.12.2026-0926';
 const CACHE_NAME = `biblia-${CACHE_VERSION}`;
 // Os arquivos grandes da Bíblia ficam num cache fixo, para não baixar tudo de novo a cada deploy
 const CACHE_DADOS = 'biblia-dados';
