@@ -1,6 +1,6 @@
 {
   "name": "Escrituras Hebraicas e Gregas",
-  "short_name": "Escrituras",
+  "short_name": "Bíblia",
   "description": "Leitura e comparação de versões bíblicas em português.",
   "lang": "pt-BR",
   "dir": "ltr",
@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#EBDDB8",
-  "theme_color": "#DECB9D",
+  "background_color": "#ebddb8",
+  "theme_color": "#ebddb8",
   "icons": [
     {
       "src": "icone-192.png",
