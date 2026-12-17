@@ -42,13 +42,18 @@ color-scheme: light;
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
+min-height: 100vh;
+color: var(--texto);
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+-webkit-text-size-adjust: 100%;
 background:
 radial-gradient(ellipse at 15% 20%, rgba(139, 94, 40, 0.16), transparent 45%),
 radial-gradient(ellipse at 85% 75%, rgba(139, 94, 40, 0.20), transparent 50%),
 radial-gradient(ellipse at center, transparent 55%, rgba(90, 55, 20, 0.28)),
 var(--fundo) fixed;
 }
-h1 { background: var(--painel); }
+
 /* cores das versões sempre no tom claro */
 .c-acf { --vc: #17595A; } .c-aa { --vc: #5A4B8A; } .c-arc { --vc: #7A5230; }
 .c-blivre { --vc: #2F6B2A; } .c-nvi { --vc: #A3452A; } .c-nbv { --vc: #9A2F62; }
@@ -114,16 +119,6 @@ font-weight: 600;
 .grupo button[aria-pressed="true"] b::before { content: "✓ "; }
 .creditos { font-size: 0.72rem; color: var(--suave); line-height: 1.5; margin: 12px 4px 0; }
 
-.c-acf { --vc: #17595A; }
-.c-aa { --vc: #5A4B8A; }
-.c-arc { --vc: #7A5230; }
-.c-blivre { --vc: #2F6B2A; }
-.c-nvi { --vc: #A3452A; }
-.c-nbv { --vc: #9A2F62; }
-.c-bpm { --vc: #245C9C; }
-.c-bdl { --vc: #6B6414; }
-.c-blt { --vc: #4F5B66; }
-.c-tftp { --vc: #8A2E2E; }
 @media (prefers-color-scheme: dark) {
 .c-acf { --vc: #6CC4B8; }
 .c-aa { --vc: #B9AAEC; }
@@ -473,10 +468,10 @@ b.append(nome, desc);
 b.setAttribute('aria-pressed', est.vs.includes(v) ? 'true' : 'false');
 b.addEventListener('click', () => {
 if (est.vs.includes(v)) {
-  if (est.vs.length === 1) return; // sempre fica uma marcada
-  est.vs = est.vs.filter((x) => x !== v);
+if (est.vs.length === 1) return; // sempre fica uma marcada
+est.vs = est.vs.filter((x) => x !== v);
 } else {
-  est.vs = ORDEM.filter((x) => x === v || est.vs.includes(x));
+est.vs = ORDEM.filter((x) => x === v || est.vs.includes(x));
 }
 mostrar(false, +selVers.value || 0);
 });
