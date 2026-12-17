@@ -271,8 +271,9 @@ color: var(--suave);
 
 /* ---------- Nota de rodapé ---------- */
 .nota {
-margin-top: 28px;
-padding: 18px 4px 24px;
+max-width: 42rem;
+margin: 0 auto;
+padding: 18px 18px 24px;
 border-top: 1px solid var(--linha);
 font-family: var(--leitura);
 font-size: 0.95rem;
@@ -380,10 +381,6 @@ button, select, .v { transition: background-color 0.15s, border-color 0.15s, box
 <h1 id="titulo"></h1>
 <p class="legenda" id="legenda" hidden></p>
 <div id="texto" class="texto" aria-live="polite"></div>
-<footer class="nota">
-Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser queimado, se não tiver amor, nada disso me valerá.
-<cite>1 Coríntios 13</cite>
-</footer>
 </main>
 
 <button id="copiar" type="button" aria-live="polite" hidden>Copiar</button>
@@ -392,6 +389,11 @@ Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser qu
 <button id="anterior" type="button">Anterior</button>
 <button id="proximo" type="button">Próximo</button>
 </nav>
+
+<footer class="nota">
+Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser queimado, se não tiver amor, nada disso me valerá.
+<cite>1 Coríntios 13</cite>
+</footer>
 
 <script>
 const LIVROS = ["Gênesis","Êxodo","Levítico","Números","Deuteronômio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crônicas","2 Crônicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cantares","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias","Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
