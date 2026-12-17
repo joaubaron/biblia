@@ -1,10 +1,14 @@
-const CACHE = 'biblia-v2';
+// Service Worker
+// Toda vez que trocar arquivos, a versão será atualizada automaticamente pelo deploy.yml
+const CACHE_VERSION = '17.12.2026-1221';
+const CACHE_NAME = `biblia-${CACHE_VERSION}`;
+
 const BASE = ['./', './index.html', './acf.json'];
 const EXTRAS = ['./arc.json', './nvi.json', './aa.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then(async (c) => {
+    caches.open(CACHE_NAME).then(async (c) => {
       await c.addAll(BASE);
       // As outras versões entram também; se alguma falhar, não trava a instalação
       await Promise.allSettled(EXTRAS.map((u) => c.add(u)));
@@ -15,7 +19,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((nomes) => Promise.all(nomes.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
+      .then((nomes) => Promise.all(nomes.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
       .then(() => self.clients.claim())
   );
 });
@@ -33,7 +37,7 @@ self.addEventListener('fetch', (e) => {
         return fetch(e.request).then((resp) => {
           if (resp.ok) {
             const copia = resp.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copia));
+            caches.open(CACHE_NAME).then((c) => c.put(e.request, copia));
           }
           return resp;
         });
@@ -48,7 +52,7 @@ self.addEventListener('fetch', (e) => {
       .then((resp) => {
         if (resp.ok) {
           const copia = resp.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copia));
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, copia));
         }
         return resp;
       })
