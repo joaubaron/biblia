@@ -269,6 +269,24 @@ h1:empty { display: none; }
   color: var(--suave);
 }
 
+/* ---------- Copiar versículo ---------- */
+#copiar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  z-index: 6;
+  min-height: 48px;
+  min-width: 160px;
+  font-weight: 600;
+  background: var(--ouro);
+  border-color: var(--ouro);
+  color: var(--fundo);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+#copiar[hidden] { display: none; }
+body:has(#copiar:not([hidden])) { padding-bottom: calc(146px + env(safe-area-inset-bottom, 0px)); }
+
 /* ---------- Rodapé de navegação ---------- */
 nav {
   position: fixed;
@@ -344,6 +362,8 @@ nav button {
   <p class="legenda" id="legenda" hidden></p>
   <div id="texto" class="texto" aria-live="polite"></div>
 </main>
+
+<button id="copiar" type="button" aria-live="polite" hidden>Copiar</button>
 
 <nav>
   <button id="anterior" type="button">Anterior</button>
@@ -479,14 +499,52 @@ function aviso(msg) {
   p.className = 'aviso';
   p.textContent = msg;
   d.appendChild(p);
+  mostrarCopiar();
+}
+
+// Botão Copiar: só aparece com um versículo marcado
+function mostrarCopiar() {
+  const b = $('copiar');
+  b.textContent = 'Copiar';
+  b.hidden = !document.querySelector('.v.sel');
+}
+
+// Texto com livro, capítulo, versículo e versão
+function textoParaCopiar(el) {
+  const ref = LIVROS[est.l] + ' ' + (est.c + 1) + ':' + el.dataset.n;
+  const partes = [...el.querySelectorAll('p')].map((p) => {
+    const tag = p.querySelector('.tag');
+    return { sigla: tag ? tag.textContent : INFO[est.vs[0]].sigla, texto: p.lastChild.textContent.trim() };
+  });
+  if (partes.length === 1) return '"' + partes[0].texto + '"\n' + ref + ' (' + partes[0].sigla + ')';
+  return ref + '\n\n' + partes.map((x) => x.sigla + ': ' + x.texto).join('\n\n');
+}
+
+async function copiar() {
+  const el = document.querySelector('.v.sel');
+  if (!el) return;
+  const texto = textoParaCopiar(el);
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch (e) {
+    const area = document.createElement('textarea');
+    area.value = texto;
+    document.body.appendChild(area);
+    area.select();
+    ok = document.execCommand('copy');
+    area.remove();
+  }
+  $('copiar').textContent = ok ? 'Copiado ✓' : 'Não copiou';
 }
 
 function marcar(n, rolar) {
   document.querySelectorAll('.v.sel').forEach((e) => e.classList.remove('sel'));
-  if (!n) return;
+  if (!n) return mostrarCopiar();
   const el = document.getElementById('v' + n);
-  if (!el) return;
+  if (!el) return mostrarCopiar();
   el.classList.add('sel');
+  mostrarCopiar();
   if (rolar) {
     const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
@@ -641,6 +699,7 @@ $('texto').addEventListener('click', (e) => {
   marcar(jaMarcado ? 0 : n, false);
 });
 
+$('copiar').addEventListener('click', copiar);
 $('anterior').addEventListener('click', anterior);
 $('proximo').addEventListener('click', proximo);
 $('menos').addEventListener('click', () => { est.fs = Math.max(14, est.fs - 2); mostrar(false, +selVers.value || 0); });
