@@ -45,7 +45,7 @@ body {
 min-height: 100vh;
 color: var(--texto);
 font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
+padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px));
 -webkit-text-size-adjust: 100%;
 background:
 radial-gradient(ellipse at 15% 20%, rgba(139, 94, 40, 0.16), transparent 45%),
@@ -299,7 +299,7 @@ color: var(--ouro);
 position: fixed;
 left: 50%;
 transform: translateX(-50%);
-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+bottom: calc(170px + env(safe-area-inset-bottom, 0px));
 z-index: 6;
 min-height: 48px;
 min-width: 160px;
@@ -310,13 +310,13 @@ color: var(--fundo);
 box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 #copiar[hidden] { display: none; }
-body:has(#copiar:not([hidden])) { padding-bottom: calc(250px + env(safe-area-inset-bottom, 0px)); }
+body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-inset-bottom, 0px)); }
 
 /* ---------- Rodapé de navegação ---------- */
 nav {
 position: fixed;
 left: 0; right: 0;
-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 z-index: 5;
 display: flex;
 gap: 10px;
