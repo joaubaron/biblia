@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#E9EEE9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151F1C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#DECB9D" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#DECB9D" media="(prefers-color-scheme: dark)">
 <title>Bíblia</title>
 <style>
 :root {
-  color-scheme: light dark;
-  --fundo: #F6F7F4;
-  --painel: #E9EEE9;
-  --cartao: #FFFFFF;
-  --texto: #18241F;
-  --suave: #566760;
-  --cor: #17595A;
-  --cor-texto: #FFFFFF;
-  --ouro: #8F5F0E;
-  --realce: rgba(143, 95, 14, 0.13);
-  --linha: #D2DBD4;
-  --seta: #7B8C83;
+  color-scheme: light;
+  --fundo: #EBDDB8;
+  --painel: #DECB9D;
+  --cartao: #F3E8CB;
+  --texto: #33230F;
+  --suave: #6A5334;
+  --cor: #6E3B16;
+  --cor-texto: #F7EDD3;
+  --ouro: #8A3B12;
+  --realce: rgba(138, 59, 18, 0.14);
+  --linha: #BFA672;
+  --seta: #7A6240;
   --leitura: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --lado: max(14px, calc((100% - 42rem) / 2 + 18px));
 }
@@ -42,13 +42,18 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  min-height: 100vh;
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-  -webkit-text-size-adjust: 100%;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(139, 94, 40, 0.16), transparent 45%),
+    radial-gradient(ellipse at 85% 75%, rgba(139, 94, 40, 0.20), transparent 50%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(90, 55, 20, 0.28)),
+    var(--fundo) fixed;
 }
+h1 { background: var(--painel); }
+/* cores das versões sempre no tom claro */
+.c-acf { --vc: #17595A; } .c-aa { --vc: #5A4B8A; } .c-arc { --vc: #7A5230; }
+.c-blivre { --vc: #2F6B2A; } .c-nvi { --vc: #A3452A; } .c-nbv { --vc: #9A2F62; }
+.c-bpm { --vc: #245C9C; } .c-bdl { --vc: #6B6414; } .c-blt { --vc: #4F5B66; }
+.c-tftp { --vc: #8A2E2E; }
 
 /* ---------- Topo ---------- */
 header {
