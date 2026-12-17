@@ -449,6 +449,38 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
 @media (prefers-reduced-motion: no-preference) {
   button, select, .v { transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
 }
+
+/* ===== VISUAL MAIS LIMPO ===== */
+header { gap: 8px; padding-bottom: 10px; }
+.topo { min-height: 36px; }
+.marca { font-size: 1.2rem; }
+.letra button { min-width: 40px; min-height: 36px; padding: 0 8px; }
+.dois button { min-height: 38px; padding: 6px; }
+
+/* some da tela (continua para leitor de tela) */
+label[for="busca-livro"], .rotulo {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+input[type="search"], select {
+  min-height: 42px; padding-top: 8px; padding-bottom: 8px; font-size: 0.95rem;
+}
+.tres { gap: 6px; }
+.tres label { font-size: 0.68rem; margin-bottom: 2px; }
+
+#painel summary { min-height: 42px; padding: 9px 14px; font-weight: 500; }
+.dica { margin: 0; padding: 2px 14px 8px; font-size: 0.8rem; color: var(--suave); }
+
+.legenda { display: none; }
+.nota { display: none; }
+
+nav { padding: 6px var(--lado); border-top: 0; }
+nav button { min-height: 40px; }
+
+body { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+#copiar { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+body:has(#copiar:not([hidden])) { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
 </style>
 </head>
 <body>
@@ -473,14 +505,14 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
   </div>
 
   <div class="dois" role="group" aria-label="Testamento">
-    <button id="t-at" type="button">Hebraicas יהוה</button>
-    <button id="t-nt" type="button">Gregas Χριστός</button>
+    <button id="t-at" type="button">Hebraicas</button>
+    <button id="t-nt" type="button">Gregas</button>
   </div>
 
   <div>
     <label for="busca-livro">Ir para livro (digite o nome)</label>
     <input id="busca-livro" type="search" list="lista-livros"
-           placeholder="Ex.: Salmos, Mateus, 1 Coríntios" autocomplete="off">
+           placeholder="Buscar livro (ex.: Salmos 23)" autocomplete="off">
     <datalist id="lista-livros"></datalist>
   </div>
 
@@ -488,6 +520,7 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
     <span class="rotulo">Escolha a versão e marque 2 ou mais para comparar.</span>
     <details id="painel">
       <summary id="resumo">Versões</summary>
+      <p class="dica">Marque 2 ou mais para comparar.</p>
       <div id="chips"></div>
     </details>
   </div>
@@ -625,7 +658,7 @@ function desenharChips() {
       const nome = document.createElement('b');
       nome.textContent = INFO[v].nome;
       const desc = document.createElement('small');
-      desc.textContent = INFO[v].sigla + ': ' + INFO[v].desc;
+      desc.textContent = INFO[v].desc;
       b.append(nome, desc);
       b.setAttribute('aria-pressed', est.vs.includes(v) ? 'true' : 'false');
       b.addEventListener('click', () => {
@@ -645,7 +678,7 @@ function desenharChips() {
   c.className = 'creditos';
   c.textContent = 'Créditos: Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles (CC BY 3.0 BR). BDL (CC BY-SA 4.0, Wycliffe Associates). Nova Bíblia Viva © Biblica, Inc. (CC BY-SA 4.0). BLT © Free Bible Ministry (CC BY-SA 4.0). TPT © Ellis W. Deibler, Jr. (CC BY-SA 4.0). ARC 1911 e BPM: domínio público.';
   caixa.appendChild(c);
-  $('resumo').textContent = 'Versões: ' + est.vs.map((v) => INFO[v].sigla).join(', ');
+  $('resumo').textContent = 'Versão: ' + est.vs.map((v) => INFO[v].sigla).join(', ');
 }
 
 async function totalCaps(l) {
