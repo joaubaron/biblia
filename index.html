@@ -62,7 +62,7 @@ body {
     var(--fundo) fixed;
 }
 
-/* ---------- Capa / Splash: tela cheia, sem sombra/arredondamento ---------- */
+/* ---------- Capa / Splash ---------- */
 #capa {
   position: fixed;
   inset: 0;
@@ -107,7 +107,6 @@ body {
   padding: 32px;
 }
 
-/* cores das versões sempre no tom claro */
 .c-acf { --vc: #17595A; } .c-aa { --vc: #5A4B8A; } .c-arc { --vc: #7A5230; }
 .c-blivre { --vc: #2F6B2A; } .c-nvi { --vc: #A3452A; } .c-nbv { --vc: #9A2F62; }
 .c-bpm { --vc: #245C9C; } .c-bdl { --vc: #6B6414; } .c-blt { --vc: #4F5B66; }
@@ -170,15 +169,9 @@ label, .rotulo {
 .creditos { font-size: 0.72rem; color: var(--suave); line-height: 1.5; margin: 12px 4px 0; }
 
 @media (prefers-color-scheme: dark) {
-  .c-acf { --vc: #6CC4B8; }
-  .c-aa { --vc: #B9AAEC; }
-  .c-arc { --vc: #D9B08C; }
-  .c-blivre { --vc: #9CD38F; }
-  .c-nvi { --vc: #F0997B; }
-  .c-nbv { --vc: #F29AC2; }
-  .c-bpm { --vc: #8FC1F5; }
-  .c-bdl { --vc: #D6CD6E; }
-  .c-blt { --vc: #AFC0CF; }
+  .c-acf { --vc: #6CC4B8; } .c-aa { --vc: #B9AAEC; } .c-arc { --vc: #D9B08C; }
+  .c-blivre { --vc: #9CD38F; } .c-nvi { --vc: #F0997B; } .c-nbv { --vc: #F29AC2; }
+  .c-bpm { --vc: #8FC1F5; } .c-bdl { --vc: #D6CD6E; } .c-blt { --vc: #AFC0CF; }
   .c-tftp { --vc: #F2A0A0; }
 }
 
@@ -198,6 +191,22 @@ select {
   background-position: right 11px center;
   border: 1px solid var(--linha);
   border-radius: 12px;
+}
+
+input[type="search"] {
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px 12px;
+  color: var(--texto);
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+}
+input[type="search"]:focus-visible {
+  outline: 3px solid var(--cor);
+  outline-offset: 2px;
 }
 
 button {
@@ -422,7 +431,6 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
   border: none;
   margin: 0 auto 14px;
 }
-/* Botão fechar do modal menor */
 .caixa-qr button {
   width: auto;
   min-width: 110px;
@@ -467,6 +475,13 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
   <div class="dois" role="group" aria-label="Testamento">
     <button id="t-at" type="button">Hebraicas יהוה</button>
     <button id="t-nt" type="button">Gregas Χριστός</button>
+  </div>
+
+  <div>
+    <label for="busca-livro">Ir para livro (digite o nome)</label>
+    <input id="busca-livro" type="search" list="lista-livros"
+           placeholder="Ex.: Salmos, Mateus, 1 Coríntios" autocomplete="off">
+    <datalist id="lista-livros"></datalist>
   </div>
 
   <div>
@@ -866,6 +881,81 @@ function fecharCapa() {
 $('capa').addEventListener('click', fecharCapa);
 $('capa').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fecharCapa(); }
+});
+
+// ---------- BUSCA DE LIVRO ----------
+function normalizar(s) {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+(function preencherDatalist() {
+  const dl = $('lista-livros');
+  LIVROS.forEach((nome) => {
+    const o = document.createElement('option');
+    o.value = nome;
+    dl.appendChild(o);
+  });
+})();
+
+const MAPA_LIVROS = LIVROS.map((nome, i) => ({ nome, i, chave: normalizar(nome) }));
+
+function buscarLivro(texto) {
+  const t = normalizar(texto);
+  if (!t) return null;
+
+  // Referência com capítulo/versículo: "salmos 23", "mateus 5:3"
+  const m = t.match(/^(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/);
+  if (m) {
+    const base = m[1].trim();
+    const cap = parseInt(m[2], 10);
+    const vers = m[3] ? parseInt(m[3], 10) : 0;
+    const achado = MAPA_LIVROS.find((x) => x.chave === base)
+      || MAPA_LIVROS.find((x) => x.chave.startsWith(base));
+    if (achado) return { ...achado, cap, vers };
+  }
+
+  let achou = MAPA_LIVROS.find((x) => x.chave === t);
+  if (!achou) {
+    const p = MAPA_LIVROS.filter((x) => x.chave.startsWith(t));
+    if (p.length === 1) achou = p[0];
+  }
+  if (!achou) {
+    const c = MAPA_LIVROS.filter((x) => x.chave.includes(t));
+    if (c.length === 1) achou = c[0];
+  }
+  return achou || null;
+}
+
+async function irParaLivroDigitado() {
+  const campo = $('busca-livro');
+  const achado = buscarLivro(campo.value);
+  if (!achado) {
+    campo.setCustomValidity('Livro não encontrado. Tente "Salmos", "Mateus", "1 Coríntios"...');
+    campo.reportValidity();
+    return;
+  }
+  campo.setCustomValidity('');
+  est.l = achado.i;
+  est.c = achado.cap ? Math.max(0, achado.cap - 1) : 0;
+  campo.value = '';
+  await mostrar(true, 0);
+  if (achado.vers) {
+    selVers.value = achado.vers;
+    marcar(achado.vers, true);
+  }
+}
+
+$('busca-livro').addEventListener('change', irParaLivroDigitado);
+$('busca-livro').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    irParaLivroDigitado();
+  }
 });
 
 // Mostrar conteúdo só depois que a capa for tocada
