@@ -7,6 +7,14 @@
 <meta name="theme-color" content="#DECB9D" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#DECB9D" media="(prefers-color-scheme: dark)">
 <title>Escrituras Hebraicas e Gregas</title>
+
+<!-- PWA / Manifest -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Escrituras">
+
 <style>
 :root {
   color-scheme: light;
@@ -78,9 +86,9 @@ body {
   height: 100%;
   max-width: none;
   max-height: none;
-  object-fit: cover;          /* preenche a tela inteira */
-  border-radius: 0;           /* sem arredondamento */
-  box-shadow: none;           /* sem sombra */
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
   background: transparent;
   margin: 0;
   padding: 0;
@@ -416,7 +424,7 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
 }
 /* Botão fechar do modal menor */
 .caixa-qr button {
-  width: auto;                 /* não ocupa toda a largura */
+  width: auto;
   min-width: 110px;
   min-height: 38px;
   padding: 8px 18px;
@@ -863,7 +871,7 @@ $('capa').addEventListener('keydown', (e) => {
 // Mostrar conteúdo só depois que a capa for tocada
 mostrar(false, 0);
 
-// PWA: service worker (se existir)
+// PWA: service worker
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
