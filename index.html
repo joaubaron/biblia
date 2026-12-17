@@ -269,6 +269,25 @@ line-height: 1.6;
 color: var(--suave);
 }
 
+/* ---------- Nota de rodapé ---------- */
+.nota {
+margin-top: 28px;
+padding: 18px 4px 24px;
+border-top: 1px solid var(--linha);
+font-family: var(--leitura);
+font-size: 0.95rem;
+line-height: 1.6;
+color: var(--suave);
+text-align: center;
+}
+.nota cite {
+display: block;
+margin-top: 8px;
+font-style: normal;
+font-size: 0.82rem;
+color: var(--ouro);
+}
+
 /* ---------- Copiar versículo ---------- */
 #copiar {
 position: fixed;
@@ -321,7 +340,7 @@ button, select, .v { transition: background-color 0.15s, border-color 0.15s, box
 
 <header>
 <div class="topo">
-<span class="marca">Escrituras 🌿</span>
+<span class="marca">Escrituras</span>
 <div class="letra" role="group" aria-label="Tamanho da letra">
 <button id="menos" type="button" aria-label="Letra menor" title="Letra menor">A−</button>
 <button id="mais" type="button" aria-label="Letra maior" title="Letra maior">A+</button>
@@ -329,8 +348,8 @@ button, select, .v { transition: background-color 0.15s, border-color 0.15s, box
 </div>
 
 <div class="dois" role="group" aria-label="Testamento">
-<button id="t-at" type="button">Hebraicas יהוה</button>
-<button id="t-nt" type="button">Gregas Χριστός</button>
+<button id="t-at" type="button">Hebraicas</button>
+<button id="t-nt" type="button">Gregas</button>
 </div>
 
 <div>
@@ -361,6 +380,10 @@ button, select, .v { transition: background-color 0.15s, border-color 0.15s, box
 <h1 id="titulo"></h1>
 <p class="legenda" id="legenda" hidden></p>
 <div id="texto" class="texto" aria-live="polite"></div>
+<footer class="nota">
+Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser queimado, se não tiver amor, nada disso me valerá.
+<cite>1 Coríntios 13</cite>
+</footer>
 </main>
 
 <button id="copiar" type="button" aria-live="polite" hidden>Copiar</button>
