@@ -45,7 +45,7 @@ body {
 min-height: 100vh;
 color: var(--texto);
 font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px));
+padding-bottom: calc(200px + env(safe-area-inset-bottom, 0px));
 -webkit-text-size-adjust: 100%;
 background:
 radial-gradient(ellipse at 15% 20%, rgba(139, 94, 40, 0.16), transparent 45%),
@@ -299,9 +299,9 @@ color: var(--ouro);
 position: fixed;
 left: 50%;
 transform: translateX(-50%);
-bottom: calc(170px + env(safe-area-inset-bottom, 0px));
+bottom: calc(156px + env(safe-area-inset-bottom, 0px));
 z-index: 6;
-min-height: 48px;
+min-height: 44px;
 min-width: 160px;
 font-weight: 600;
 background: var(--ouro);
@@ -310,33 +310,80 @@ color: var(--fundo);
 box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 #copiar[hidden] { display: none; }
-body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-inset-bottom, 0px)); }
+body:has(#copiar:not([hidden])) { padding-bottom: calc(256px + env(safe-area-inset-bottom, 0px)); }
 
 /* ---------- Rodapé de navegação ---------- */
 nav {
 position: fixed;
 left: 0; right: 0;
-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 z-index: 5;
 display: flex;
-gap: 10px;
-padding: 10px var(--lado);
+gap: 8px;
+padding: 8px var(--lado);
 background: var(--painel);
 border-top: 1px solid var(--linha);
 }
 nav button {
 flex: 1;
-min-height: 52px;
+min-height: 42px;
+padding: 6px 8px;
+font-size: 0.9rem;
 font-weight: 600;
-border-radius: 14px;
+border-radius: 12px;
 }
 #proximo {
 background: var(--cor);
 color: var(--cor-texto);
 border-color: var(--cor);
 }
-#anterior::before { content: "‹"; content: "‹" / ""; margin-right: 8px; font-size: 1.4em; line-height: 0; vertical-align: -0.08em; }
-#proximo::after  { content: "›"; content: "›" / ""; margin-left: 8px; font-size: 1.4em; line-height: 0; vertical-align: -0.08em; }
+#compartilhar {
+background: var(--cartao);
+color: var(--texto);
+border-color: var(--linha);
+}
+#anterior::before { content: "‹"; content: "‹" / ""; margin-right: 5px; font-size: 1.3em; line-height: 0; vertical-align: -0.08em; }
+#proximo::after  { content: "›"; content: "›" / ""; margin-left: 5px; font-size: 1.3em; line-height: 0; vertical-align: -0.08em; }
+
+/* ---------- Modal QR Code ---------- */
+#modal-qr {
+position: fixed;
+inset: 0;
+z-index: 10;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 24px;
+background: rgba(0, 0, 0, 0.65);
+}
+#modal-qr[hidden] { display: none; }
+.caixa-qr {
+background: var(--cartao);
+border: 1px solid var(--linha);
+border-radius: 16px;
+padding: 20px;
+max-width: 320px;
+width: 100%;
+text-align: center;
+box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+.caixa-qr img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 10px;
+background: #fff;
+padding: 8px;
+margin: 0 auto 14px;
+}
+.caixa-qr button {
+width: 100%;
+min-height: 44px;
+font-weight: 600;
+background: var(--cor);
+color: var(--cor-texto);
+border-color: var(--cor);
+}
 
 @media (prefers-reduced-motion: no-preference) {
 button, select, .v { transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
@@ -394,12 +441,20 @@ button, select, .v { transition: background-color 0.15s, border-color 0.15s, box
 <nav>
 <button id="anterior" type="button">Anterior</button>
 <button id="proximo" type="button">Próximo</button>
+<button id="compartilhar" type="button">Compartilhar</button>
 </nav>
 
 <footer class="nota">
 Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser queimado, se não tiver amor, nada disso me valerá.
 <cite>1 Coríntios 13</cite>
 </footer>
+
+<div id="modal-qr" hidden role="dialog" aria-modal="true" aria-label="Compartilhar">
+<div class="caixa-qr">
+<img src="qrcode.png" alt="QR Code para compartilhar">
+<button id="fechar-qr" type="button">Fechar</button>
+</div>
+</div>
 
 <script>
 const LIVROS = ["Gênesis","Êxodo","Levítico","Números","Deuteronômio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crônicas","2 Crônicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cantares","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias","Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
@@ -733,6 +788,14 @@ marcar(jaMarcado ? 0 : n, false);
 $('copiar').addEventListener('click', copiar);
 $('anterior').addEventListener('click', anterior);
 $('proximo').addEventListener('click', proximo);
+
+// Modal QR Code
+$('compartilhar').addEventListener('click', () => { $('modal-qr').hidden = false; });
+$('fechar-qr').addEventListener('click', () => { $('modal-qr').hidden = true; });
+$('modal-qr').addEventListener('click', (e) => {
+if (e.target === $('modal-qr')) $('modal-qr').hidden = true;
+});
+
 $('menos').addEventListener('click', () => { est.fs = Math.max(14, est.fs - 2); mostrar(false, +selVers.value || 0); });
 $('mais').addEventListener('click', () => { est.fs = Math.min(32, est.fs + 2); mostrar(false, +selVers.value || 0); });
 document.addEventListener('keydown', (e) => {
