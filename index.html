@@ -54,7 +54,7 @@ body {
     var(--fundo) fixed;
 }
 
-/* ---------- Capa / Splash ---------- */
+/* ---------- Capa / Splash: tela cheia, sem sombra/arredondamento ---------- */
 #capa {
   position: fixed;
   inset: 0;
@@ -62,7 +62,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--fundo);
+  background: #000;
   cursor: pointer;
   transition: opacity 0.4s ease, visibility 0.4s;
 }
@@ -72,18 +72,31 @@ body {
   pointer-events: none;
 }
 #capa img {
-  max-width: 85vw;
-  max-height: 80vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 18px;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;          /* preenche a tela inteira */
+  border-radius: 0;           /* sem arredondamento */
+  box-shadow: none;           /* sem sombra */
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border: none;
 }
-@media (prefers-color-scheme: dark) {
-  #capa img {
-    box-shadow: 0 12px 40px rgba(0,0,0,0.7);
-  }
+#capa-fallback {
+  position: relative;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-family: var(--leitura);
+  text-align: center;
+  padding: 32px;
 }
 
 /* cores das versões sempre no tom claro */
@@ -401,13 +414,20 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
   border: none;
   margin: 0 auto 14px;
 }
+/* Botão fechar do modal menor */
 .caixa-qr button {
-  width: 100%;
-  min-height: 44px;
+  width: auto;                 /* não ocupa toda a largura */
+  min-width: 110px;
+  min-height: 38px;
+  padding: 8px 18px;
+  margin: 0 auto;
+  display: block;
+  font-size: 0.9rem;
   font-weight: 600;
   background: var(--cor);
   color: var(--cor-texto);
   border-color: var(--cor);
+  border-radius: 10px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -420,10 +440,10 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-ins
 <!-- Tela de capa / splash -->
 <div id="capa" role="button" tabindex="0" aria-label="Toque para abrir as Escrituras">
   <img src="capa.webp" alt="Capa das Escrituras" onerror="this.onerror=null; this.style.display='none'; document.getElementById('capa-fallback').style.display='flex';">
-  <div id="capa-fallback" style="display:none; flex-direction:column; align-items:center; gap:12px; color:var(--texto); font-family:var(--leitura); text-align:center; padding:32px;">
+  <div id="capa-fallback">
     <span style="font-size:2.4rem;">📖</span>
     <span style="font-size:1.3rem; font-weight:600;">Escrituras Hebraicas e Gregas</span>
-    <span style="font-size:0.9rem; color:var(--suave);">Toque para abrir</span>
+    <span style="font-size:0.9rem; opacity:0.75;">Toque para abrir</span>
   </div>
 </div>
 
