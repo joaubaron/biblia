@@ -21,9 +21,6 @@
   --realce: rgba(143, 95, 14, 0.13);
   --linha: #D2DBD4;
   --seta: #7B8C83;
-  --acf: #17595A;
-  --nvi: #A3452A;
-  --aa: #5A4B8A;
   --leitura: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --lado: max(14px, calc((100% - 42rem) / 2 + 18px));
 }
@@ -40,9 +37,6 @@
     --realce: rgba(226, 177, 92, 0.15);
     --linha: #28372F;
     --seta: #8FA399;
-    --acf: #6CC4B8;
-    --nvi: #F0997B;
-    --aa: #B9AAEC;
   }
 }
 * { box-sizing: border-box; }
@@ -104,23 +98,39 @@ label, .rotulo {
 }
 
 /* Versões */
-.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.chips button {
-  min-height: 54px;
-  padding: 8px 6px;
-  font-size: 0.88rem;
-  line-height: 1.25;
-  text-align: center;
-  background: var(--cartao);
-  border-radius: 12px;
+#painel { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; }
+#painel summary { min-height: 48px; padding: 12px 14px; cursor: pointer; font-weight: 600; }
+#chips { padding: 0 10px 10px; max-height: 55vh; overflow-y: auto; }
+#chips h2 { font-size: 0.85rem; color: var(--suave); margin: 12px 4px 6px; }
+.grupo { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
+.grupo button { text-align: left; border-left: 5px solid var(--vc); font-size: 0.95rem; }
+.grupo button small { display: block; color: var(--suave); font-size: 0.8rem; font-weight: 400; }
+.grupo button[aria-pressed="true"] { border-color: var(--vc); box-shadow: inset 0 0 0 1px var(--vc); font-weight: 600; }
+.grupo button[aria-pressed="true"] b::before { content: "✓ "; }
+.creditos { font-size: 0.72rem; color: var(--suave); line-height: 1.5; margin: 12px 4px 0; }
+
+.c-acf { --vc: #17595A; }
+.c-aa { --vc: #5A4B8A; }
+.c-arc { --vc: #7A5230; }
+.c-blivre { --vc: #2F6B2A; }
+.c-nvi { --vc: #A3452A; }
+.c-nbv { --vc: #9A2F62; }
+.c-bpm { --vc: #245C9C; }
+.c-bdl { --vc: #6B6414; }
+.c-blt { --vc: #4F5B66; }
+.c-tftp { --vc: #8A2E2E; }
+@media (prefers-color-scheme: dark) {
+  .c-acf { --vc: #6CC4B8; }
+  .c-aa { --vc: #B9AAEC; }
+  .c-arc { --vc: #D9B08C; }
+  .c-blivre { --vc: #9CD38F; }
+  .c-nvi { --vc: #F0997B; }
+  .c-nbv { --vc: #F29AC2; }
+  .c-bpm { --vc: #8FC1F5; }
+  .c-bdl { --vc: #D6CD6E; }
+  .c-blt { --vc: #AFC0CF; }
+  .c-tftp { --vc: #F2A0A0; }
 }
-.chips button[aria-pressed="true"] {
-  border-color: var(--cor);
-  box-shadow: inset 0 0 0 1px var(--cor);
-  color: var(--cor);
-  font-weight: 600;
-}
-.chips button[aria-pressed="true"]::before { content: "✓ "; }
 
 /* Livro, capítulo, versículo */
 .tres { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 8px; }
@@ -232,9 +242,6 @@ h1:empty { display: none; }
   border-color: var(--ouro);
   box-shadow: 0 0 0 1px var(--ouro);
 }
-.v p:has(.t-acf) { --vc: var(--acf); }
-.v p:has(.t-nvi) { --vc: var(--nvi); }
-.v p:has(.t-aa)  { --vc: var(--aa); }
 .v p:has(.tag) {
   border-left: 3px solid var(--vc);
   padding-left: 11px;
@@ -251,9 +258,7 @@ h1:empty { display: none; }
   border: 1px solid currentColor;
   vertical-align: middle;
 }
-.t-acf { color: var(--acf); }
-.t-nvi { color: var(--nvi); }
-.t-aa  { color: var(--aa); }
+.tag { color: var(--vc); }
 
 .aviso {
   max-width: 28rem;
@@ -311,8 +316,11 @@ nav button {
   </div>
 
   <div>
-    <span class="rotulo">Versões (marque mais de uma para comparar)</span>
-    <div class="chips" id="chips" role="group" aria-label="Versões"></div>
+    <span class="rotulo">Toque para escolher. Marque 2 ou mais para comparar.</span>
+    <details id="painel">
+      <summary id="resumo">Versões</summary>
+      <div id="chips"></div>
+    </details>
   </div>
 
   <div class="tres">
@@ -345,12 +353,10 @@ nav button {
 <script>
 const LIVROS = ["Gênesis","Êxodo","Levítico","Números","Deuteronômio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crônicas","2 Crônicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cantares","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias","Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
 const PRIMEIRO_NT = 39;
-const ORDEM = ['acf', 'nvi', 'aa'];
-const NOMES = {
-  acf: 'Almeida Corrigida Fiel',
-  nvi: 'Nova Versão Internacional',
-  aa: 'Almeida Revisada'
-};
+const GRUPOS = [["Almeida (tradicionais)", [["acf", "ACF", "Almeida Corrigida Fiel", "Clássica e formal"], ["aa", "AA", "Almeida Revisada", "Clássica, texto revisado"], ["arc", "ARC 1911", "Almeida de 1911", "Português antigo de Portugal"], ["blivre", "BLIVRE", "Bíblia Livre", "Almeida atualizada"]]], ["Linguagem atual", [["nvi", "NVI", "Nova Versão Internacional", "Fácil de ler"], ["nbv", "NBV", "Nova Bíblia Viva", "Explica com palavras simples"], ["bpm", "BPM", "Bíblia Portuguesa Mundial", "Atual e direta"]]], ["Mais ao pé da letra", [["bdl", "BDL", "Bíblia Desbloqueada Literal", "Segue de perto o original"]]], ["Só Escrituras Gregas", [["blt", "BLT", "Bíblia Livre Para Todos", "Linguagem do dia a dia"], ["tftp", "TPT", "Tradução para Tradutores", "Explica o sentido das frases"]]]];
+const INFO = {};
+GRUPOS.forEach((g) => g[1].forEach(([v, sigla, nome, desc]) => { INFO[v] = { sigla, nome, desc }; }));
+const ORDEM = Object.keys(INFO);
 
 const $ = (id) => document.getElementById(id);
 const selLivro = $('livro');
@@ -419,23 +425,45 @@ function preencherNumeros(sel, total, primeiraOpcao) {
 function desenharChips() {
   const caixa = $('chips');
   caixa.textContent = '';
-  ORDEM.forEach((v) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = NOMES[v];
-    b.title = v.toUpperCase();
-    b.setAttribute('aria-pressed', est.vs.includes(v) ? 'true' : 'false');
-    b.addEventListener('click', () => {
-      if (est.vs.includes(v)) {
-        if (est.vs.length === 1) return; // sempre fica uma marcada
-        est.vs = est.vs.filter((x) => x !== v);
-      } else {
-        est.vs = ORDEM.filter((x) => x === v || est.vs.includes(x));
-      }
-      mostrar(false, +selVers.value || 0);
+  GRUPOS.forEach(([titulo, lista]) => {
+    const t = document.createElement('h2');
+    t.textContent = titulo;
+    const g = document.createElement('div');
+    g.className = 'grupo';
+    lista.forEach(([v]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'c-' + v;
+      const nome = document.createElement('b');
+      nome.textContent = INFO[v].nome;
+      const desc = document.createElement('small');
+      desc.textContent = INFO[v].sigla + ': ' + INFO[v].desc;
+      b.append(nome, desc);
+      b.setAttribute('aria-pressed', est.vs.includes(v) ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        if (est.vs.includes(v)) {
+          if (est.vs.length === 1) return; // sempre fica uma marcada
+          est.vs = est.vs.filter((x) => x !== v);
+        } else {
+          est.vs = ORDEM.filter((x) => x === v || est.vs.includes(x));
+        }
+        mostrar(false, +selVers.value || 0);
+      });
+      g.appendChild(b);
     });
-    caixa.appendChild(b);
+    caixa.append(t, g);
   });
+  const c = document.createElement('p');
+  c.className = 'creditos';
+  c.textContent = 'Créditos: Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles (CC BY 3.0 BR). BDL (CC BY-SA 4.0, Wycliffe Associates). Nova Bíblia Viva © Biblica, Inc. (CC BY-SA 4.0). BLT © Free Bible Ministry (CC BY-SA 4.0). TPT © Ellis W. Deibler, Jr. (CC BY-SA 4.0). ARC 1911 e BPM: domínio público.';
+  caixa.appendChild(c);
+  $('resumo').textContent = 'Versões: ' + est.vs.map((v) => INFO[v].sigla).join(', ');
+}
+
+// Quantos capítulos o livro tem, olhando todas as versões marcadas
+async function totalCaps(l) {
+  const dados = await Promise.all(est.vs.map(carregar));
+  return Math.max(0, ...dados.map((d) => d[l].chapters.length));
 }
 
 function aviso(msg) {
@@ -487,8 +515,8 @@ async function mostrar(subir, versiculo) {
   }
   if (meu !== pedido) return; // chegou outro pedido depois deste
 
-  if (!dados[0][est.l]) est.l = 0;
-  const caps = dados[0][est.l].chapters;
+  const comLivro = dados.find((d) => d[est.l].chapters.length);
+  const caps = comLivro ? comLivro[est.l].chapters : [[]];
   if (!caps[est.c]) est.c = 0;
 
   // Quantos versículos tem o capítulo (usa o maior entre as versões)
@@ -513,7 +541,7 @@ async function mostrar(subir, versiculo) {
   $('titulo').textContent = LIVROS[est.l] + ' ' + (est.c + 1);
   const leg = $('legenda');
   if (est.vs.length > 1) {
-    leg.textContent = est.vs.map((v) => v.toUpperCase() + ': ' + NOMES[v]).join('. ') + '.';
+    leg.textContent = est.vs.map((v) => INFO[v].sigla + ': ' + INFO[v].nome).join('. ') + '.';
     leg.hidden = false;
   } else {
     leg.hidden = true;
@@ -531,9 +559,9 @@ async function mostrar(subir, versiculo) {
     bloco.dataset.n = i + 1;
     dados.forEach((d, k) => {
       const txt = (d[est.l].chapters[est.c] || [])[i];
-      if (txt === undefined) return;
+      if (!txt) return;
       const p = document.createElement('p');
-      if (!comparar || k === 0) {
+      if (!bloco.firstChild) {
         const n = document.createElement('span');
         n.className = 'n';
         n.textContent = i + 1;
@@ -541,15 +569,17 @@ async function mostrar(subir, versiculo) {
       }
       if (comparar) {
         const t = document.createElement('span');
-        t.className = 'tag t-' + est.vs[k];
-        t.textContent = est.vs[k].toUpperCase();
+        p.className = 'c-' + est.vs[k];
+        t.className = 'tag';
+        t.textContent = INFO[est.vs[k]].sigla;
         p.appendChild(t);
       }
       p.appendChild(document.createTextNode(txt));
       bloco.appendChild(p);
     });
-    caixa.appendChild(bloco);
+    if (bloco.firstChild) caixa.appendChild(bloco);
   }
+  if (!total) aviso('Esta versão só tem as Escrituras Gregas. Escolha outra versão ou toque em Escrituras Gregas.');
 
   $('anterior').disabled = (est.l === 0 && est.c === 0);
   $('proximo').disabled = (est.l === LIVROS.length - 1 && est.c === caps.length - 1);
@@ -564,18 +594,14 @@ async function anterior() {
     est.c--;
   } else if (est.l > 0) {
     est.l--;
-    try {
-      const b = await carregar(est.vs[0]);
-      est.c = b[est.l].chapters.length - 1;
-    } catch (e) { est.c = 0; }
+    try { est.c = Math.max(0, (await totalCaps(est.l)) - 1); } catch (e) { est.c = 0; }
   }
   mostrar(true, 0);
 }
 
 async function proximo() {
   try {
-    const b = await carregar(est.vs[0]);
-    if (est.c < b[est.l].chapters.length - 1) {
+    if (est.c < (await totalCaps(est.l)) - 1) {
       est.c++;
     } else if (est.l < LIVROS.length - 1) {
       est.l++;
