@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F5E5B">
+<title>Bíblia</title>
+<style>
+:root {
+  --fundo: #EEF1EC;
+  --painel: #E2E8E1;
+  --texto: #1F2A24;
+  --suave: #5B6B63;
+  --cor: #1F5E5B;
+  --cor-texto: #FFFFFF;
+  --linha: #C9D3CA;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #141A17;
+    --painel: #1D2621;
+    --texto: #E4EBE5;
+    --suave: #9AABA1;
+    --cor: #5FB3AC;
+    --cor-texto: #10201E;
+    --linha: #2C3A33;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--painel);
+  border-bottom: 1px solid var(--linha);
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+header .versao { grid-column: 1 / -1; }
+label { display: block; font-size: 0.8rem; color: var(--suave); margin-bottom: 3px; }
+select {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+}
+select:focus-visible, button:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
+main { max-width: 42rem; margin: 0 auto; padding: 20px 18px 8px; }
+h1 {
+  font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  margin: 0 0 18px;
+  font-weight: 600;
+}
+.texto {
+  font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+.texto p { margin: 0 0 0.7em; }
+.texto .n {
+  font-family: system-ui, sans-serif;
+  font-size: 0.65em;
+  font-weight: 700;
+  color: var(--cor);
+  vertical-align: super;
+  margin-right: 4px;
+}
+.aviso { color: var(--suave); padding: 24px 0; line-height: 1.5; }
+nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: var(--painel);
+  border-top: 1px solid var(--linha);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+button {
+  font: inherit;
+  font-size: 1rem;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--linha);
+  background: var(--fundo);
+  color: var(--texto);
+  cursor: pointer;
+}
+button.principal {
+  background: var(--cor);
+  color: var(--cor-texto);
+  border-color: var(--cor);
+  font-weight: 600;
+  flex: 1;
+  max-width: 11rem;
+}
+button:disabled { opacity: 0.4; cursor: default; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="versao">
+    <label for="versao">Versão</label>
+    <select id="versao">
+      <option value="acf">Almeida Corrigida Fiel (ACF)</option>
+      <option value="nvi">Nova Versão Internacional (NVI)</option>
+      <option value="aa">Almeida Revisada (AA)</option>
+    </select>
+  </div>
+  <div>
+    <label for="livro">Livro</label>
+    <select id="livro"></select>
+  </div>
+  <div>
+    <label for="capitulo">Capítulo</label>
+    <select id="capitulo"></select>
+  </div>
+</header>
+
+<main>
+  <h1 id="titulo"></h1>
+  <div id="texto" class="texto" aria-live="polite"></div>
+</main>
+
+<nav>
+  <button id="menos" aria-label="Letra menor">A−</button>
+  <button id="anterior" class="principal">Anterior</button>
+  <button id="proximo" class="principal">Próximo</button>
+  <button id="mais" aria-label="Letra maior">A+</button>
+</nav>
+
+<script>
+const LIVROS = ["Gênesis","Êxodo","Levítico","Números","Deuteronômio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crônicas","2 Crônicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cantares","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias","Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
+
+const $ = (id) => document.getElementById(id);
+const selVersao = $('versao');
+const selLivro = $('livro');
+const selCap = $('capitulo');
+
+// Estado salvo no aparelho
+let est = { v: 'acf', l: 0, c: 0, fs: 19 };
+try {
+  const salvo = JSON.parse(localStorage.getItem('biblia-estado'));
+  if (salvo) est = Object.assign(est, salvo);
+} catch (e) {}
+
+function salvar() {
+  try { localStorage.setItem('biblia-estado', JSON.stringify(est)); } catch (e) {}
+}
+
+// Carrega o arquivo da versão (uma vez só)
+const cache = {};
+async function carregar(v) {
+  if (cache[v]) return cache[v];
+  const r = await fetch(v + '.json');
+  if (!r.ok) throw new Error('http ' + r.status);
+  let t = await r.text();
+  t = t.replace(/^\uFEFF/, ''); // tira o BOM, se houver
+  cache[v] = JSON.parse(t);
+  return cache[v];
+}
+
+function preencherLivros() {
+  LIVROS.forEach((nome, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = nome;
+    selLivro.appendChild(o);
+  });
+}
+
+function preencherCapitulos(total) {
+  selCap.textContent = '';
+  for (let i = 0; i < total; i++) {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = i + 1;
+    selCap.appendChild(o);
+  }
+}
+
+function aviso(msg) {
+  const d = $('texto');
+  d.textContent = '';
+  const p = document.createElement('p');
+  p.className = 'aviso';
+  p.textContent = msg;
+  d.appendChild(p);
+}
+
+async function mostrar(subir) {
+  aviso('Carregando…');
+  let biblia;
+  try {
+    biblia = await carregar(est.v);
+  } catch (e) {
+    $('titulo').textContent = '';
+    aviso('Não deu para abrir a Bíblia. Confira se o arquivo ' + est.v + '.json está na mesma pasta do app.');
+    return;
+  }
+
+  if (!biblia[est.l]) est.l = 0;
+  const caps = biblia[est.l].chapters;
+  if (!caps[est.c]) est.c = 0;
+
+  selVersao.value = est.v;
+  selLivro.value = est.l;
+  preencherCapitulos(caps.length);
+  selCap.value = est.c;
+
+  $('titulo').textContent = LIVROS[est.l] + ' ' + (est.c + 1);
+
+  const caixa = $('texto');
+  caixa.textContent = '';
+  caixa.style.fontSize = est.fs + 'px';
+  caps[est.c].forEach((txt, i) => {
+    const p = document.createElement('p');
+    const n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = i + 1;
+    p.appendChild(n);
+    p.appendChild(document.createTextNode(txt));
+    caixa.appendChild(p);
+  });
+
+  $('anterior').disabled = (est.l === 0 && est.c === 0);
+  $('proximo').disabled = (est.l === 65 && est.c === caps.length - 1);
+
+  salvar();
+  if (subir) window.scrollTo({ top: 0 });
+}
+
+async function anterior() {
+  if (est.c > 0) {
+    est.c--;
+  } else if (est.l > 0) {
+    est.l--;
+    const b = await carregar(est.v);
+    est.c = b[est.l].chapters.length - 1;
+  }
+  mostrar(true);
+}
+
+async function proximo() {
+  const b = await carregar(est.v);
+  if (est.c < b[est.l].chapters.length - 1) {
+    est.c++;
+  } else if (est.l < 65) {
+    est.l++;
+    est.c = 0;
+  }
+  mostrar(true);
+}
+
+selVersao.addEventListener('change', () => { est.v = selVersao.value; mostrar(false); });
+selLivro.addEventListener('change', () => { est.l = +selLivro.value; est.c = 0; mostrar(true); });
+selCap.addEventListener('change', () => { est.c = +selCap.value; mostrar(true); });
+$('anterior').addEventListener('click', anterior);
+$('proximo').addEventListener('click', proximo);
+$('menos').addEventListener('click', () => { est.fs = Math.max(14, est.fs - 2); mostrar(false); });
+$('mais').addEventListener('click', () => { est.fs = Math.min(32, est.fs + 2); mostrar(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowLeft') anterior();
+  if (e.key === 'ArrowRight') proximo();
+});
+
+preencherLivros();
+mostrar(false);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
