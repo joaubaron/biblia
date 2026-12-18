@@ -1,6 +1,6 @@
 // Service Worker
 // Toda vez que trocar arquivos, a versão será atualizada automaticamente pelo deploy.yml
-const CACHE_VERSION = '18.12.2026-1022';
+const CACHE_VERSION = '18.12.2026-1024';
 const CACHE_NAME = `biblia-${CACHE_VERSION}`;
 
 const BASE = ['./', './index.html', './acf.json'];
