@@ -514,6 +514,15 @@ nav button { min-height: 36px; padding: 4px 8px; font-size: 0.88rem; }
 body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 #copiar { bottom: calc(54px + env(safe-area-inset-bottom, 0px)); min-height: 40px; }
 body:has(#copiar:not([hidden])) { padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+
+.marca-img {
+height: 28px;
+width: auto;
+max-width: 60%;
+display: block;
+object-fit: contain;
+}
+
 </style>
 </head>
 <body>
@@ -530,7 +539,7 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(116px + env(safe-area-ins
 
 <header>
 <div class="topo">
-<span class="marca">Escrituras 🌿</span>
+<img class="marca-img" src="jeova.png" alt="Escrituras">
 <div class="letra" role="group" aria-label="Tamanho da letra">
 <button id="menos" type="button" aria-label="Letra menor" title="Letra menor">A−</button>
 <button id="mais" type="button" aria-label="Letra maior" title="Letra maior">A+</button>
