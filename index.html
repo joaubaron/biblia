@@ -17,94 +17,94 @@
 
 <style>
 :root {
-  color-scheme: light;
-  --fundo: #EBDDB8;
-  --painel: #DECB9D;
-  --cartao: #F3E8CB;
-  --texto: #33230F;
-  --suave: #6A5334;
-  --cor: #6E3B16;
-  --cor-texto: #F7EDD3;
-  --ouro: #8A3B12;
-  --realce: rgba(138, 59, 18, 0.14);
-  --linha: #BFA672;
-  --seta: #7A6240;
-  --leitura: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --lado: max(14px, calc((100% - 42rem) / 2 + 18px));
+color-scheme: light;
+--fundo: #EBDDB8;
+--painel: #DECB9D;
+--cartao: #F3E8CB;
+--texto: #33230F;
+--suave: #6A5334;
+--cor: #6E3B16;
+--cor-texto: #F7EDD3;
+--ouro: #8A3B12;
+--realce: rgba(138, 59, 18, 0.14);
+--linha: #BFA672;
+--seta: #7A6240;
+--leitura: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+--lado: max(14px, calc((100% - 42rem) / 2 + 18px));
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #0E1513;
-    --painel: #151F1C;
-    --cartao: #1B2823;
-    --texto: #E7EEE9;
-    --suave: #9DB0A6;
-    --cor: #6CC4B8;
-    --cor-texto: #0B1C19;
-    --ouro: #E2B15C;
-    --realce: rgba(226, 177, 92, 0.15);
-    --linha: #28372F;
-    --seta: #8FA399;
-  }
+:root {
+--fundo: #0E1513;
+--painel: #151F1C;
+--cartao: #1B2823;
+--texto: #E7EEE9;
+--suave: #9DB0A6;
+--cor: #6CC4B8;
+--cor-texto: #0B1C19;
+--ouro: #E2B15C;
+--realce: rgba(226, 177, 92, 0.15);
+--linha: #28372F;
+--seta: #8FA399;
+}
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  min-height: 100vh;
-  color: var(--texto);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  padding-bottom: calc(200px + env(safe-area-inset-bottom, 0px));
-  -webkit-text-size-adjust: 100%;
-  background:
-    radial-gradient(ellipse at 15% 20%, rgba(139, 94, 40, 0.16), transparent 45%),
-    radial-gradient(ellipse at 85% 75%, rgba(139, 94, 40, 0.20), transparent 50%),
-    radial-gradient(ellipse at center, transparent 55%, rgba(90, 55, 20, 0.28)),
-    var(--fundo) fixed;
+min-height: 100vh;
+color: var(--texto);
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+padding-bottom: calc(200px + env(safe-area-inset-bottom, 0px));
+-webkit-text-size-adjust: 100%;
+background:
+radial-gradient(ellipse at 15% 20%, rgba(139, 94, 40, 0.16), transparent 45%),
+radial-gradient(ellipse at 85% 75%, rgba(139, 94, 40, 0.20), transparent 50%),
+radial-gradient(ellipse at center, transparent 55%, rgba(90, 55, 20, 0.28)),
+var(--fundo) fixed;
 }
 
 /* ---------- Capa / Splash ---------- */
 #capa {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000;
-  cursor: pointer;
-  transition: opacity 0.4s ease, visibility 0.4s;
+position: fixed;
+inset: 0;
+z-index: 999;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #000;
+cursor: pointer;
+transition: opacity 0.4s ease, visibility 0.4s;
 }
 #capa.oculta {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
 }
 #capa img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-  margin: 0;
-  padding: 0;
-  border: none;
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+max-width: none;
+max-height: none;
+object-fit: cover;
+border-radius: 0;
+box-shadow: none;
+background: transparent;
+margin: 0;
+padding: 0;
+border: none;
 }
 #capa-fallback {
-  position: relative;
-  z-index: 1;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: #fff;
-  font-family: var(--leitura);
-  text-align: center;
-  padding: 32px;
+position: relative;
+z-index: 1;
+display: none;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+color: #fff;
+font-family: var(--leitura);
+text-align: center;
+padding: 32px;
 }
 
 .c-acf { --vc: #17595A; } .c-aa { --vc: #5A4B8A; } .c-arc { --vc: #7A5230; }
@@ -113,11 +113,11 @@ body {
 .c-tftp { --vc: #8A2E2E; }
 
 header {
-  background: var(--painel);
-  border-bottom: 1px solid var(--linha);
-  padding: calc(env(safe-area-inset-top, 0px) + 10px) var(--lado) 14px;
-  display: grid;
-  gap: 12px;
+background: var(--painel);
+border-bottom: 1px solid var(--linha);
+padding: calc(env(safe-area-inset-top, 0px) + 10px) var(--lado) 14px;
+display: grid;
+gap: 12px;
 }
 .topo { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
 .marca { font-family: var(--leitura); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.01em; }
@@ -127,34 +127,34 @@ header {
 #mais { font-size: 1.2rem; }
 
 label, .rotulo {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--suave);
-  margin-bottom: 5px;
+display: block;
+font-size: 0.78rem;
+font-weight: 500;
+color: var(--suave);
+margin-bottom: 5px;
 }
 
 .dois {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  padding: 3px;
-  background: var(--fundo);
-  border: 1px solid var(--linha);
-  border-radius: 13px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 3px;
+padding: 3px;
+background: var(--fundo);
+border: 1px solid var(--linha);
+border-radius: 13px;
 }
 .dois button {
-  border: 0;
-  background: transparent;
-  border-radius: 10px;
-  min-height: 44px;
-  padding: 8px;
-  font-weight: 500;
+border: 0;
+background: transparent;
+border-radius: 10px;
+min-height: 44px;
+padding: 8px;
+font-weight: 500;
 }
 .dois button[aria-pressed="true"] {
-  background: var(--cor);
-  color: var(--cor-texto);
-  font-weight: 600;
+background: var(--cor);
+color: var(--cor-texto);
+font-weight: 600;
 }
 
 #painel { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; }
@@ -169,56 +169,56 @@ label, .rotulo {
 .creditos { font-size: 0.72rem; color: var(--suave); line-height: 1.5; margin: 12px 4px 0; }
 
 @media (prefers-color-scheme: dark) {
-  .c-acf { --vc: #6CC4B8; } .c-aa { --vc: #B9AAEC; } .c-arc { --vc: #D9B08C; }
-  .c-blivre { --vc: #9CD38F; } .c-nvi { --vc: #F0997B; } .c-nbv { --vc: #F29AC2; }
-  .c-bpm { --vc: #8FC1F5; } .c-bdl { --vc: #D6CD6E; } .c-blt { --vc: #AFC0CF; }
-  .c-tftp { --vc: #F2A0A0; }
+.c-acf { --vc: #6CC4B8; } .c-aa { --vc: #B9AAEC; } .c-arc { --vc: #D9B08C; }
+.c-blivre { --vc: #9CD38F; } .c-nvi { --vc: #F0997B; } .c-nbv { --vc: #F29AC2; }
+.c-bpm { --vc: #8FC1F5; } .c-bdl { --vc: #D6CD6E; } .c-blt { --vc: #AFC0CF; }
+.c-tftp { --vc: #F2A0A0; }
 }
 
 .tres { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 8px; }
 select {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  min-height: 48px;
-  font: inherit;
-  font-size: 1rem;
-  padding: 10px 28px 10px 12px;
-  color: var(--texto);
-  background-color: var(--cartao);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237B8C83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 11px center;
-  border: 1px solid var(--linha);
-  border-radius: 12px;
+appearance: none;
+-webkit-appearance: none;
+width: 100%;
+min-height: 48px;
+font: inherit;
+font-size: 1rem;
+padding: 10px 28px 10px 12px;
+color: var(--texto);
+background-color: var(--cartao);
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237B8C83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+background-repeat: no-repeat;
+background-position: right 11px center;
+border: 1px solid var(--linha);
+border-radius: 12px;
 }
 
 input[type="search"] {
-  width: 100%;
-  min-height: 48px;
-  font: inherit;
-  font-size: 1rem;
-  padding: 10px 12px;
-  color: var(--texto);
-  background: var(--cartao);
-  border: 1px solid var(--linha);
-  border-radius: 12px;
+width: 100%;
+min-height: 48px;
+font: inherit;
+font-size: 1rem;
+padding: 10px 12px;
+color: var(--texto);
+background: var(--cartao);
+border: 1px solid var(--linha);
+border-radius: 12px;
 }
 input[type="search"]:focus-visible {
-  outline: 3px solid var(--cor);
-  outline-offset: 2px;
+outline: 3px solid var(--cor);
+outline-offset: 2px;
 }
 
 button {
-  font: inherit;
-  font-size: 1rem;
-  color: var(--texto);
-  background: var(--cartao);
-  border: 1px solid var(--linha);
-  border-radius: 12px;
-  padding: 11px 14px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+font: inherit;
+font-size: 1rem;
+color: var(--texto);
+background: var(--cartao);
+border: 1px solid var(--linha);
+border-radius: 12px;
+padding: 11px 14px;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
 }
 button:disabled { opacity: 0.4; cursor: default; }
 select:focus-visible, button:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
@@ -226,228 +226,228 @@ select:focus-visible, button:focus-visible { outline: 3px solid var(--cor); outl
 main { max-width: 42rem; margin: 0 auto; padding: 0 18px 8px; }
 
 h1 {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 4;
-  margin: 0 -18px;
-  padding: 12px 18px;
-  background: var(--fundo);
-  border-bottom: 1px solid var(--linha);
-  font-family: var(--leitura);
-  font-size: 1.6rem;
-  line-height: 1.2;
-  font-weight: 600;
+position: sticky;
+top: env(safe-area-inset-top, 0px);
+z-index: 4;
+margin: 0 -18px;
+padding: 12px 18px;
+background: var(--fundo);
+border-bottom: 1px solid var(--linha);
+font-family: var(--leitura);
+font-size: 1.6rem;
+line-height: 1.2;
+font-weight: 600;
 }
 h1:empty { display: none; }
 
 .legenda {
-  margin: 14px 0 6px;
-  padding: 9px 12px;
-  background: var(--painel);
-  border-radius: 10px;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: var(--suave);
+margin: 14px 0 6px;
+padding: 9px 12px;
+background: var(--painel);
+border-radius: 10px;
+font-size: 0.82rem;
+line-height: 1.5;
+color: var(--suave);
 }
 
 .texto {
-  padding-top: 10px;
-  font-family: var(--leitura);
-  line-height: 1.75;
-  hyphens: auto;
-  text-wrap: pretty;
+padding-top: 10px;
+font-family: var(--leitura);
+line-height: 1.75;
+hyphens: auto;
+text-wrap: pretty;
 }
 
 .v {
-  margin: 0 -10px 2px;
-  padding: 7px 10px;
-  border-left: 3px solid transparent;
-  border-radius: 10px;
-  scroll-margin-top: 84px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+margin: 0 -10px 2px;
+padding: 7px 10px;
+border-left: 3px solid transparent;
+border-radius: 10px;
+scroll-margin-top: 84px;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) {
-  .v:hover { background: var(--painel); }
+.v:hover { background: var(--painel); }
 }
 .v.sel, .v.sel:hover { background: var(--realce); border-left-color: var(--ouro); }
 .v p { margin: 0 0 0.5em; }
 .v p:last-child { margin-bottom: 0; }
 
 .n {
-  font-family: system-ui, sans-serif;
-  font-size: 0.62em;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--ouro);
-  vertical-align: super;
-  margin-right: 5px;
+font-family: system-ui, sans-serif;
+font-size: 0.62em;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+color: var(--ouro);
+vertical-align: super;
+margin-right: 5px;
 }
 
 .v:has(.tag) {
-  margin: 0 0 10px;
-  padding: 12px 14px;
-  background: var(--cartao);
-  border: 1px solid var(--linha);
-  border-radius: 14px;
-  cursor: default;
+margin: 0 0 10px;
+padding: 12px 14px;
+background: var(--cartao);
+border: 1px solid var(--linha);
+border-radius: 14px;
+cursor: default;
 }
 .v:has(.tag).sel, .v:has(.tag).sel:hover {
-  background: var(--cartao);
-  border-color: var(--ouro);
-  box-shadow: 0 0 0 1px var(--ouro);
+background: var(--cartao);
+border-color: var(--ouro);
+box-shadow: 0 0 0 1px var(--ouro);
 }
 .v p:has(.tag) {
-  border-left: 3px solid var(--vc);
-  padding-left: 11px;
-  margin-bottom: 0.75em;
+border-left: 3px solid var(--vc);
+padding-left: 11px;
+margin-bottom: 0.75em;
 }
 .v p:has(.tag):last-child { margin-bottom: 0; }
 .tag {
-  font-family: system-ui, sans-serif;
-  font-size: 0.64em;
-  font-weight: 700;
-  margin-right: 7px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  vertical-align: middle;
+font-family: system-ui, sans-serif;
+font-size: 0.64em;
+font-weight: 700;
+margin-right: 7px;
+padding: 1px 8px;
+border-radius: 999px;
+border: 1px solid currentColor;
+vertical-align: middle;
 }
 .tag { color: var(--vc); }
 
 .aviso {
-  max-width: 28rem;
-  margin: 0 auto;
-  padding: 56px 12px;
-  text-align: center;
-  line-height: 1.6;
-  color: var(--suave);
+max-width: 28rem;
+margin: 0 auto;
+padding: 56px 12px;
+text-align: center;
+line-height: 1.6;
+color: var(--suave);
 }
 
 .rodape-fixo {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 5;
-  background: var(--painel);
-  border-top: 1px solid var(--linha);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+position: fixed;
+left: 0;
+right: 0;
+bottom: 0;
+z-index: 5;
+background: var(--painel);
+border-top: 1px solid var(--linha);
+padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 nav {
-  display: flex;
-  gap: 8px;
-  padding: 8px var(--lado);
-  background: var(--painel);
-  border-top: 1px solid var(--linha);
+display: flex;
+gap: 8px;
+padding: 8px var(--lado);
+background: var(--painel);
+border-top: 1px solid var(--linha);
 }
 nav button {
-  flex: 1;
-  min-height: 32px;
-  padding: 6px 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border-radius: 12px;
+flex: 1;
+min-height: 32px;
+padding: 6px 8px;
+font-size: 0.9rem;
+font-weight: 600;
+border-radius: 12px;
 }
 #proximo {
-  background: var(--cor);
-  color: var(--cor-texto);
-  border-color: var(--cor);
+background: var(--cor);
+color: var(--cor-texto);
+border-color: var(--cor);
 }
 #compartilhar {
-  background: var(--cartao);
-  color: var(--texto);
-  border-color: var(--linha);
+background: var(--cartao);
+color: var(--texto);
+border-color: var(--linha);
 }
 #anterior::before { content: "‹"; content: "‹" / ""; margin-right: 5px; font-size: 1.3em; line-height: 0; vertical-align: -0.08em; }
 #proximo::after  { content: "›"; content: "›" / ""; margin-left: 5px; font-size: 1.3em; line-height: 0; vertical-align: -0.08em; }
 
 .nota {
-  position: static;
-  margin: 0 auto;
-  padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px));
-  background: var(--painel);
-  border-top: 1px solid var(--linha);
-  font-family: var(--leitura);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--suave);
-  text-align: center;
+position: static;
+margin: 0 auto;
+padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+background: var(--painel);
+border-top: 1px solid var(--linha);
+font-family: var(--leitura);
+font-size: 0.85rem;
+line-height: 1.5;
+color: var(--suave);
+text-align: center;
 }
 .nota cite {
-  display: block;
-  margin-top: 8px;
-  font-style: normal;
-  font-size: 0.82rem;
-  color: var(--ouro);
+display: block;
+margin-top: 8px;
+font-style: normal;
+font-size: 0.82rem;
+color: var(--ouro);
 }
 
 #copiar {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: calc(170px + env(safe-area-inset-bottom, 0px));
-  z-index: 6;
-  min-height: 44px;
-  min-width: 160px;
-  font-weight: 600;
-  background: var(--ouro);
-  border-color: var(--ouro);
-  color: var(--fundo);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+position: fixed;
+left: 50%;
+transform: translateX(-50%);
+bottom: calc(170px + env(safe-area-inset-bottom, 0px));
+z-index: 6;
+min-height: 44px;
+min-width: 160px;
+font-weight: 600;
+background: var(--ouro);
+border-color: var(--ouro);
+color: var(--fundo);
+box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 #copiar[hidden] { display: none; }
 body:has(#copiar:not([hidden])) { padding-bottom: calc(270px + env(safe-area-inset-bottom, 0px)); }
 
 #modal-qr {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.65);
+position: fixed;
+inset: 0;
+z-index: 10;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 24px;
+background: rgba(0, 0, 0, 0.65);
 }
 #modal-qr[hidden] { display: none; }
 .caixa-qr {
-  background: var(--cartao);
-  border: 1px solid var(--linha);
-  border-radius: 16px;
-  padding: 20px;
-  max-width: 320px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+background: var(--cartao);
+border: 1px solid var(--linha);
+border-radius: 16px;
+padding: 20px;
+max-width: 320px;
+width: 100%;
+text-align: center;
+box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
 }
 .caixa-qr img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  background: #f3e8cc;
-  padding: 0;
-  border: none;
-  margin: 0 auto 14px;
+display: block;
+width: 100%;
+height: auto;
+border-radius: 10px;
+background: #f3e8cc;
+padding: 0;
+border: none;
+margin: 0 auto 14px;
 }
 .caixa-qr button {
-  width: auto;
-  min-width: 110px;
-  min-height: 38px;
-  padding: 8px 18px;
-  margin: 0 auto;
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  background: var(--cor);
-  color: var(--cor-texto);
-  border-color: var(--cor);
-  border-radius: 10px;
+width: auto;
+min-width: 110px;
+min-height: 38px;
+padding: 8px 18px;
+margin: 0 auto;
+display: block;
+font-size: 0.9rem;
+font-weight: 600;
+background: var(--cor);
+color: var(--cor-texto);
+border-color: var(--cor);
+border-radius: 10px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  button, select, .v { transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+button, select, .v { transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
 }
 
 /* ===== VISUAL MAIS LIMPO ===== */
@@ -459,12 +459,12 @@ header { gap: 8px; padding-bottom: 10px; }
 
 /* some da tela (continua para leitor de tela) */
 label[for="busca-livro"], .rotulo {
-  position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+position: absolute; width: 1px; height: 1px;
+overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
 input[type="search"], select {
-  min-height: 42px; padding-top: 8px; padding-bottom: 8px; font-size: 0.95rem;
+min-height: 42px; padding-top: 8px; padding-bottom: 8px; font-size: 0.95rem;
 }
 .tres { gap: 6px; }
 .tres label { font-size: 0.68rem; margin-bottom: 2px; }
@@ -494,12 +494,12 @@ input[type="search"], select { min-height: 38px; padding-top: 6px; padding-botto
 
 /* título do capítulo vira uma faixa fina fixa no topo */
 h1 {
-  margin: 0 -16px;
-  padding: 5px 16px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--suave);
-  letter-spacing: 0.02em;
+margin: 0 -16px;
+padding: 5px 16px;
+font-size: 0.95rem;
+font-weight: 600;
+color: var(--suave);
+letter-spacing: 0.02em;
 }
 
 /* área de leitura maior e mais confortável */
@@ -520,85 +520,85 @@ body:has(#copiar:not([hidden])) { padding-bottom: calc(116px + env(safe-area-ins
 
 <!-- Tela de capa / splash -->
 <div id="capa" role="button" tabindex="0" aria-label="Toque para abrir as Escrituras">
-  <img src="capa.webp" alt="Capa das Escrituras" onerror="this.onerror=null; this.style.display='none'; document.getElementById('capa-fallback').style.display='flex';">
-  <div id="capa-fallback">
-    <span style="font-size:2.4rem;">📖</span>
-    <span style="font-size:1.3rem; font-weight:600;">Escrituras Hebraicas e Gregas</span>
-    <span style="font-size:0.9rem; opacity:0.75;">Toque para abrir</span>
-  </div>
+<img src="capa.webp" alt="Capa das Escrituras" onerror="this.onerror=null; this.style.display='none'; document.getElementById('capa-fallback').style.display='flex';">
+<div id="capa-fallback">
+<span style="font-size:2.4rem;">📖</span>
+<span style="font-size:1.3rem; font-weight:600;">Escrituras Hebraicas e Gregas</span>
+<span style="font-size:0.9rem; opacity:0.75;">Toque para abrir</span>
+</div>
 </div>
 
 <header>
-  <div class="topo">
-    <span class="marca">Escrituras 🌿</span>
-    <div class="letra" role="group" aria-label="Tamanho da letra">
-      <button id="menos" type="button" aria-label="Letra menor" title="Letra menor">A−</button>
-      <button id="mais" type="button" aria-label="Letra maior" title="Letra maior">A+</button>
-    </div>
-  </div>
+<div class="topo">
+<span class="marca">Escrituras 🌿</span>
+<div class="letra" role="group" aria-label="Tamanho da letra">
+<button id="menos" type="button" aria-label="Letra menor" title="Letra menor">A−</button>
+<button id="mais" type="button" aria-label="Letra maior" title="Letra maior">A+</button>
+</div>
+</div>
 
-  <div class="dois" role="group" aria-label="Testamento">
-    <button id="t-at" type="button">Hebraicas</button>
-    <button id="t-nt" type="button">Gregas</button>
-  </div>
+<div class="dois" role="group" aria-label="Testamento">
+<button id="t-at" type="button">Hebraicas יהוה</button>
+<button id="t-nt" type="button">Gregas Iēsoûs</button>
+</div>
 
-  <div>
-    <label for="busca-livro">Ir para livro (digite o nome)</label>
-    <input id="busca-livro" type="search" list="lista-livros"
-           placeholder="Buscar livro (ex.: Salmos 23)" autocomplete="off">
-    <datalist id="lista-livros"></datalist>
-  </div>
+<div>
+<label for="busca-livro">Ir para livro (digite o nome)</label>
+<input id="busca-livro" type="search" list="lista-livros"
+placeholder="Buscar livro (ex.: Salmos 23)" autocomplete="off">
+<datalist id="lista-livros"></datalist>
+</div>
 
-  <div>
-    <span class="rotulo">Escolha a versão e marque 2 ou mais para comparar.</span>
-    <details id="painel">
-      <summary id="resumo">Versões</summary>
-      <p class="dica">Marque 2 ou mais para comparar.</p>
-      <div id="chips"></div>
-    </details>
-  </div>
+<div>
+<span class="rotulo">Escolha a versão e marque 2 ou mais para comparar.</span>
+<details id="painel">
+<summary id="resumo">Versões</summary>
+<p class="dica">Marque 2 ou mais para comparar.</p>
+<div id="chips"></div>
+</details>
+</div>
 
-  <div class="tres">
-    <div>
-      <label for="livro">Livro</label>
-      <select id="livro"></select>
-    </div>
-    <div>
-      <label for="capitulo">Capítulo</label>
-      <select id="capitulo"></select>
-    </div>
-    <div>
-      <label for="versiculo">Versículo</label>
-      <select id="versiculo"></select>
-    </div>
-  </div>
+<div class="tres">
+<div>
+<label for="livro">Livro</label>
+<select id="livro"></select>
+</div>
+<div>
+<label for="capitulo">Capítulo</label>
+<select id="capitulo"></select>
+</div>
+<div>
+<label for="versiculo">Versículo</label>
+<select id="versiculo"></select>
+</div>
+</div>
 </header>
 
 <main>
-  <h1 id="titulo"></h1>
-  <p class="legenda" id="legenda" hidden></p>
-  <div id="texto" class="texto" aria-live="polite"></div>
+<h1 id="titulo"></h1>
+<p class="legenda" id="legenda" hidden></p>
+<div id="texto" class="texto" aria-live="polite"></div>
 </main>
 
 <button id="copiar" type="button" aria-live="polite" hidden>Copiar</button>
 
 <div class="rodape-fixo">
-  <nav>
-    <button id="anterior" type="button">Anterior</button>
-    <button id="proximo" type="button">Próximo</button>
-    <button id="compartilhar" type="button">Compartilhar</button>
-  </nav>
-  <footer class="nota">
-    Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser queimado, se não tiver amor, nada disso me valerá.
-    <cite>1 Coríntios 13</cite>
-  </footer>
+<nav>
+<button id="anterior" type="button">Anterior</button>
+<button id="proximo" type="button">Próximo</button>
+<button id="compartilhar" type="button">Compartilhar</button>
+</nav>
+<footer class="nota">
+Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser queimado, se não tiver amor, nada disso me valerá.
+<cite>1 Coríntios 13</cite>
+</footer>
 </div>
 
 <div id="modal-qr" hidden role="dialog" aria-modal="true" aria-label="Compartilhar">
-  <div class="caixa-qr">
-    <img src="qrcode.png" alt="QR Code para compartilhar">
-    <button id="fechar-qr" type="button">Fechar</button>
-  </div>
+<div class="caixa-qr">
+<img src="qrcode.png" alt="QR Code para compartilhar">
+<button id="fechar-qr" type="button">Fechar</button>
+</div>
 </div>
 
 <script>
@@ -614,308 +614,308 @@ const selLivro = $('livro');
 const selCap = $('capitulo');
 const selVers = $('versiculo');
 
-let est = { vs: ['arc'], l: 0, c: 0, fs: 19 };
+let est = { vs: ['bdl'], l: 0, c: 0, fs: 19 };
 try {
-  const salvo = JSON.parse(localStorage.getItem('biblia-estado-3'));
-  if (salvo) {
-    est = Object.assign(est, salvo);
-  } else {
-    const antigo = JSON.parse(localStorage.getItem('biblia-estado-2'));
-    if (antigo) est = Object.assign(est, antigo, { vs: ['arc'] });
-  }
+const salvo = JSON.parse(localStorage.getItem('biblia-estado-4'));
+if (salvo) {
+est = Object.assign(est, salvo);
+} else {
+const antigo = JSON.parse(localStorage.getItem('biblia-estado-2'));
+if (antigo) est = Object.assign(est, antigo, { vs: ['bdl'] });
+}
 } catch (e) {}
 est.vs = ORDEM.filter((v) => Array.isArray(est.vs) && est.vs.includes(v));
-if (!est.vs.length) est.vs = ['arc'];
+if (!est.vs.length) est.vs = ['bdl'];
 
 function salvar() {
-  try { localStorage.setItem('biblia-estado-3', JSON.stringify(est)); } catch (e) {}
+try { localStorage.setItem('biblia-estado-4', JSON.stringify(est)); } catch (e) {}
 }
 
 const cache = {};
 async function carregar(v) {
-  if (cache[v]) return cache[v];
-  try {
-    const r = await fetch(v + '.json');
-    if (!r.ok) throw new Error('http');
-    let t = await r.text();
-    t = t.replace(/^\uFEFF/, '');
-    cache[v] = JSON.parse(t);
-    return cache[v];
-  } catch (e) {
-    throw new Error(v);
-  }
+if (cache[v]) return cache[v];
+try {
+const r = await fetch(v + '.json');
+if (!r.ok) throw new Error('http');
+let t = await r.text();
+t = t.replace(/^\uFEFF/, '');
+cache[v] = JSON.parse(t);
+return cache[v];
+} catch (e) {
+throw new Error(v);
+}
 }
 
 function ehNovo() { return est.l >= PRIMEIRO_NT; }
 
 function preencherLivros() {
-  selLivro.textContent = '';
-  const ini = ehNovo() ? PRIMEIRO_NT : 0;
-  const fim = ehNovo() ? LIVROS.length : PRIMEIRO_NT;
-  for (let i = ini; i < fim; i++) {
-    const o = document.createElement('option');
-    o.value = i;
-    o.textContent = LIVROS[i];
-    selLivro.appendChild(o);
-  }
+selLivro.textContent = '';
+const ini = ehNovo() ? PRIMEIRO_NT : 0;
+const fim = ehNovo() ? LIVROS.length : PRIMEIRO_NT;
+for (let i = ini; i < fim; i++) {
+const o = document.createElement('option');
+o.value = i;
+o.textContent = LIVROS[i];
+selLivro.appendChild(o);
+}
 }
 
 function preencherNumeros(sel, total, primeiraOpcao) {
-  sel.textContent = '';
-  if (primeiraOpcao) {
-    const o = document.createElement('option');
-    o.value = 0;
-    o.textContent = primeiraOpcao;
-    sel.appendChild(o);
-  }
-  for (let i = 1; i <= total; i++) {
-    const o = document.createElement('option');
-    o.value = i;
-    o.textContent = i;
-    sel.appendChild(o);
-  }
+sel.textContent = '';
+if (primeiraOpcao) {
+const o = document.createElement('option');
+o.value = 0;
+o.textContent = primeiraOpcao;
+sel.appendChild(o);
+}
+for (let i = 1; i <= total; i++) {
+const o = document.createElement('option');
+o.value = i;
+o.textContent = i;
+sel.appendChild(o);
+}
 }
 
 function desenharChips() {
-  const caixa = $('chips');
-  caixa.textContent = '';
-  GRUPOS.forEach(([titulo, lista]) => {
-    const t = document.createElement('h2');
-    t.textContent = titulo;
-    const g = document.createElement('div');
-    g.className = 'grupo';
-    lista.forEach(([v]) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'c-' + v;
-      const nome = document.createElement('b');
-      nome.textContent = INFO[v].nome;
-      const desc = document.createElement('small');
-      desc.textContent = INFO[v].desc;
-      b.append(nome, desc);
-      b.setAttribute('aria-pressed', est.vs.includes(v) ? 'true' : 'false');
-      b.addEventListener('click', () => {
-        if (est.vs.includes(v)) {
-          if (est.vs.length === 1) return;
-          est.vs = est.vs.filter((x) => x !== v);
-        } else {
-          est.vs = ORDEM.filter((x) => x === v || est.vs.includes(x));
-        }
-        mostrar(false, +selVers.value || 0);
-      });
-      g.appendChild(b);
-    });
-    caixa.append(t, g);
-  });
-  const c = document.createElement('p');
-  c.className = 'creditos';
-  c.textContent = 'Créditos: Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles (CC BY 3.0 BR). BDL (CC BY-SA 4.0, Wycliffe Associates). Nova Bíblia Viva © Biblica, Inc. (CC BY-SA 4.0). BLT © Free Bible Ministry (CC BY-SA 4.0). TPT © Ellis W. Deibler, Jr. (CC BY-SA 4.0). ARC 1911 e BPM: domínio público.';
-  caixa.appendChild(c);
-  $('resumo').textContent = 'Versão: ' + est.vs.map((v) => INFO[v].sigla).join(', ');
+const caixa = $('chips');
+caixa.textContent = '';
+GRUPOS.forEach(([titulo, lista]) => {
+const t = document.createElement('h2');
+t.textContent = titulo;
+const g = document.createElement('div');
+g.className = 'grupo';
+lista.forEach(([v]) => {
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'c-' + v;
+const nome = document.createElement('b');
+nome.textContent = INFO[v].nome;
+const desc = document.createElement('small');
+desc.textContent = INFO[v].desc;
+b.append(nome, desc);
+b.setAttribute('aria-pressed', est.vs.includes(v) ? 'true' : 'false');
+b.addEventListener('click', () => {
+if (est.vs.includes(v)) {
+if (est.vs.length === 1) return;
+est.vs = est.vs.filter((x) => x !== v);
+} else {
+est.vs = ORDEM.filter((x) => x === v || est.vs.includes(x));
+}
+mostrar(false, +selVers.value || 0);
+});
+g.appendChild(b);
+});
+caixa.append(t, g);
+});
+const c = document.createElement('p');
+c.className = 'creditos';
+c.textContent = 'Créditos: Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles (CC BY 3.0 BR). BDL (CC BY-SA 4.0, Wycliffe Associates). Nova Bíblia Viva © Biblica, Inc. (CC BY-SA 4.0). BLT © Free Bible Ministry (CC BY-SA 4.0). TPT © Ellis W. Deibler, Jr. (CC BY-SA 4.0). ARC 1911 e BPM: domínio público.';
+caixa.appendChild(c);
+$('resumo').textContent = 'Versão: ' + est.vs.map((v) => INFO[v].sigla).join(', ');
 }
 
 async function totalCaps(l) {
-  const dados = await Promise.all(est.vs.map(carregar));
-  return Math.max(0, ...dados.map((d) => d[l].chapters.length));
+const dados = await Promise.all(est.vs.map(carregar));
+return Math.max(0, ...dados.map((d) => d[l].chapters.length));
 }
 
 function aviso(msg) {
-  const d = $('texto');
-  d.textContent = '';
-  const p = document.createElement('p');
-  p.className = 'aviso';
-  p.textContent = msg;
-  d.appendChild(p);
-  mostrarCopiar();
+const d = $('texto');
+d.textContent = '';
+const p = document.createElement('p');
+p.className = 'aviso';
+p.textContent = msg;
+d.appendChild(p);
+mostrarCopiar();
 }
 
 function mostrarCopiar() {
-  const b = $('copiar');
-  b.textContent = 'Copiar';
-  b.hidden = !document.querySelector('.v.sel');
+const b = $('copiar');
+b.textContent = 'Copiar';
+b.hidden = !document.querySelector('.v.sel');
 }
 
 function textoParaCopiar(el) {
-  const ref = LIVROS[est.l] + ' ' + (est.c + 1) + ':' + el.dataset.n;
-  const partes = [...el.querySelectorAll('p')].map((p) => {
-    const tag = p.querySelector('.tag');
-    return { sigla: tag ? tag.textContent : INFO[est.vs[0]].sigla, texto: p.lastChild.textContent.trim() };
-  });
-  if (partes.length === 1) return '"' + partes[0].texto + '"\n' + ref + ' (' + partes[0].sigla + ')';
-  return ref + '\n\n' + partes.map((x) => x.sigla + ': ' + x.texto).join('\n\n');
+const ref = LIVROS[est.l] + ' ' + (est.c + 1) + ':' + el.dataset.n;
+const partes = [...el.querySelectorAll('p')].map((p) => {
+const tag = p.querySelector('.tag');
+return { sigla: tag ? tag.textContent : INFO[est.vs[0]].sigla, texto: p.lastChild.textContent.trim() };
+});
+if (partes.length === 1) return '"' + partes[0].texto + '"\n' + ref + ' (' + partes[0].sigla + ')';
+return ref + '\n\n' + partes.map((x) => x.sigla + ': ' + x.texto).join('\n\n');
 }
 
 async function copiar() {
-  const el = document.querySelector('.v.sel');
-  if (!el) return;
-  const texto = textoParaCopiar(el);
-  let ok = true;
-  try {
-    await navigator.clipboard.writeText(texto);
-  } catch (e) {
-    const area = document.createElement('textarea');
-    area.value = texto;
-    document.body.appendChild(area);
-    area.select();
-    ok = document.execCommand('copy');
-    area.remove();
-  }
-  $('copiar').textContent = ok ? 'Copiado ✓' : 'Não copiou';
+const el = document.querySelector('.v.sel');
+if (!el) return;
+const texto = textoParaCopiar(el);
+let ok = true;
+try {
+await navigator.clipboard.writeText(texto);
+} catch (e) {
+const area = document.createElement('textarea');
+area.value = texto;
+document.body.appendChild(area);
+area.select();
+ok = document.execCommand('copy');
+area.remove();
+}
+$('copiar').textContent = ok ? 'Copiado ✓' : 'Não copiou';
 }
 
 function marcar(n, rolar) {
-  document.querySelectorAll('.v.sel').forEach((e) => e.classList.remove('sel'));
-  if (!n) return mostrarCopiar();
-  const el = document.getElementById('v' + n);
-  if (!el) return mostrarCopiar();
-  el.classList.add('sel');
-  mostrarCopiar();
-  if (rolar) {
-    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
-  }
+document.querySelectorAll('.v.sel').forEach((e) => e.classList.remove('sel'));
+if (!n) return mostrarCopiar();
+const el = document.getElementById('v' + n);
+if (!el) return mostrarCopiar();
+el.classList.add('sel');
+mostrarCopiar();
+if (rolar) {
+const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+el.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+}
 }
 
 let pedido = 0;
 async function mostrar(subir, versiculo) {
-  const meu = ++pedido;
-  aviso('Carregando…');
+const meu = ++pedido;
+aviso('Carregando…');
 
-  $('t-at').setAttribute('aria-pressed', ehNovo() ? 'false' : 'true');
-  $('t-nt').setAttribute('aria-pressed', ehNovo() ? 'true' : 'false');
-  desenharChips();
-  preencherLivros();
-  selLivro.value = est.l;
+$('t-at').setAttribute('aria-pressed', ehNovo() ? 'false' : 'true');
+$('t-nt').setAttribute('aria-pressed', ehNovo() ? 'true' : 'false');
+desenharChips();
+preencherLivros();
+selLivro.value = est.l;
 
-  let dados;
-  try {
-    dados = await Promise.all(est.vs.map(carregar));
-  } catch (e) {
-    if (meu !== pedido) return;
-    $('titulo').textContent = '';
-    $('legenda').hidden = true;
-    if (location.protocol === 'file:') {
-      aviso('Não dá para abrir a Bíblia clicando duas vezes no arquivo. Abra o app por um endereço, como http://localhost ou o GitHub Pages.');
-    } else {
-      aviso('Não deu para abrir ' + e.message + '.json. Confira se o arquivo está na mesma pasta do app.');
-    }
-    return;
-  }
-  if (meu !== pedido) return;
+let dados;
+try {
+dados = await Promise.all(est.vs.map(carregar));
+} catch (e) {
+if (meu !== pedido) return;
+$('titulo').textContent = '';
+$('legenda').hidden = true;
+if (location.protocol === 'file:') {
+aviso('Não dá para abrir a Bíblia clicando duas vezes no arquivo. Abra o app por um endereço, como http://localhost ou o GitHub Pages.');
+} else {
+aviso('Não deu para abrir ' + e.message + '.json. Confira se o arquivo está na mesma pasta do app.');
+}
+return;
+}
+if (meu !== pedido) return;
 
-  const comLivro = dados.find((d) => d[est.l].chapters.length);
-  const caps = comLivro ? comLivro[est.l].chapters : [[]];
-  if (!caps[est.c]) est.c = 0;
+const comLivro = dados.find((d) => d[est.l].chapters.length);
+const caps = comLivro ? comLivro[est.l].chapters : [[]];
+if (!caps[est.c]) est.c = 0;
 
-  let total = 0;
-  dados.forEach((d) => {
-    const cap = d[est.l].chapters[est.c] || [];
-    if (cap.length > total) total = cap.length;
-  });
+let total = 0;
+dados.forEach((d) => {
+const cap = d[est.l].chapters[est.c] || [];
+if (cap.length > total) total = cap.length;
+});
 
-  $('t-at').setAttribute('aria-pressed', ehNovo() ? 'false' : 'true');
-  $('t-nt').setAttribute('aria-pressed', ehNovo() ? 'true' : 'false');
-  desenharChips();
-  preencherLivros();
-  selLivro.value = est.l;
-  preencherNumeros(selCap, caps.length, null);
-  selCap.value = est.c + 1;
-  preencherNumeros(selVers, total, 'Todos');
-  selVers.value = versiculo || 0;
+$('t-at').setAttribute('aria-pressed', ehNovo() ? 'false' : 'true');
+$('t-nt').setAttribute('aria-pressed', ehNovo() ? 'true' : 'false');
+desenharChips();
+preencherLivros();
+selLivro.value = est.l;
+preencherNumeros(selCap, caps.length, null);
+selCap.value = est.c + 1;
+preencherNumeros(selVers, total, 'Todos');
+selVers.value = versiculo || 0;
 
-  $('titulo').textContent = LIVROS[est.l] + ' ' + (est.c + 1);
-  const leg = $('legenda');
-  if (est.vs.length > 1) {
-    leg.textContent = est.vs.map((v) => INFO[v].sigla + ': ' + INFO[v].nome).join('. ') + '.';
-    leg.hidden = false;
-  } else {
-    leg.hidden = true;
-  }
+$('titulo').textContent = LIVROS[est.l] + ' ' + (est.c + 1);
+const leg = $('legenda');
+if (est.vs.length > 1) {
+leg.textContent = est.vs.map((v) => INFO[v].sigla + ': ' + INFO[v].nome).join('. ') + '.';
+leg.hidden = false;
+} else {
+leg.hidden = true;
+}
 
-  const caixa = $('texto');
-  caixa.textContent = '';
-  caixa.style.fontSize = est.fs + 'px';
-  const comparar = est.vs.length > 1;
-  for (let i = 0; i < total; i++) {
-    const bloco = document.createElement('div');
-    bloco.className = 'v';
-    bloco.id = 'v' + (i + 1);
-    bloco.dataset.n = i + 1;
-    dados.forEach((d, k) => {
-      const txt = (d[est.l].chapters[est.c] || [])[i];
-      if (!txt) return;
-      const p = document.createElement('p');
-      if (!bloco.firstChild) {
-        const n = document.createElement('span');
-        n.className = 'n';
-        n.textContent = i + 1;
-        p.appendChild(n);
-      }
-      if (comparar) {
-        const t = document.createElement('span');
-        p.className = 'c-' + est.vs[k];
-        t.className = 'tag';
-        t.textContent = INFO[est.vs[k]].sigla;
-        p.appendChild(t);
-      }
-      p.appendChild(document.createTextNode(txt));
-      bloco.appendChild(p);
-    });
-    if (bloco.firstChild) caixa.appendChild(bloco);
-  }
-  if (!total) aviso('Esta versão só tem as Escrituras Gregas. Escolha outra versão ou toque em Escrituras Gregas.');
+const caixa = $('texto');
+caixa.textContent = '';
+caixa.style.fontSize = est.fs + 'px';
+const comparar = est.vs.length > 1;
+for (let i = 0; i < total; i++) {
+const bloco = document.createElement('div');
+bloco.className = 'v';
+bloco.id = 'v' + (i + 1);
+bloco.dataset.n = i + 1;
+dados.forEach((d, k) => {
+const txt = (d[est.l].chapters[est.c] || [])[i];
+if (!txt) return;
+const p = document.createElement('p');
+if (!bloco.firstChild) {
+const n = document.createElement('span');
+n.className = 'n';
+n.textContent = i + 1;
+p.appendChild(n);
+}
+if (comparar) {
+const t = document.createElement('span');
+p.className = 'c-' + est.vs[k];
+t.className = 'tag';
+t.textContent = INFO[est.vs[k]].sigla;
+p.appendChild(t);
+}
+p.appendChild(document.createTextNode(txt));
+bloco.appendChild(p);
+});
+if (bloco.firstChild) caixa.appendChild(bloco);
+}
+if (!total) aviso('Esta versão só tem as Escrituras Gregas. Escolha outra versão ou toque em Escrituras Gregas.');
 
-  $('anterior').disabled = (est.l === 0 && est.c === 0);
-  $('proximo').disabled = (est.l === LIVROS.length - 1 && est.c === caps.length - 1);
+$('anterior').disabled = (est.l === 0 && est.c === 0);
+$('proximo').disabled = (est.l === LIVROS.length - 1 && est.c === caps.length - 1);
 
-  salvar();
-  if (subir) window.scrollTo({ top: 0 });
-  if (versiculo) marcar(versiculo, true);
+salvar();
+if (subir) window.scrollTo({ top: 0 });
+if (versiculo) marcar(versiculo, true);
 }
 
 async function anterior() {
-  if (est.c > 0) {
-    est.c--;
-  } else if (est.l > 0) {
-    est.l--;
-    try { est.c = Math.max(0, (await totalCaps(est.l)) - 1); } catch (e) { est.c = 0; }
-  }
-  mostrar(true, 0);
+if (est.c > 0) {
+est.c--;
+} else if (est.l > 0) {
+est.l--;
+try { est.c = Math.max(0, (await totalCaps(est.l)) - 1); } catch (e) { est.c = 0; }
+}
+mostrar(true, 0);
 }
 
 async function proximo() {
-  try {
-    if (est.c < (await totalCaps(est.l)) - 1) {
-      est.c++;
-    } else if (est.l < LIVROS.length - 1) {
-      est.l++;
-      est.c = 0;
-    }
-  } catch (e) {}
-  mostrar(true, 0);
+try {
+if (est.c < (await totalCaps(est.l)) - 1) {
+est.c++;
+} else if (est.l < LIVROS.length - 1) {
+est.l++;
+est.c = 0;
+}
+} catch (e) {}
+mostrar(true, 0);
 }
 
 $('t-at').addEventListener('click', () => {
-  if (!ehNovo()) return;
-  est.l = 0; est.c = 0;
-  mostrar(true, 0);
+if (!ehNovo()) return;
+est.l = 0; est.c = 0;
+mostrar(true, 0);
 });
 $('t-nt').addEventListener('click', () => {
-  if (ehNovo()) return;
-  est.l = PRIMEIRO_NT; est.c = 0;
-  mostrar(true, 0);
+if (ehNovo()) return;
+est.l = PRIMEIRO_NT; est.c = 0;
+mostrar(true, 0);
 });
 selLivro.addEventListener('change', () => { est.l = +selLivro.value; est.c = 0; mostrar(true, 0); });
 selCap.addEventListener('change', () => { est.c = +selCap.value - 1; mostrar(true, 0); });
 selVers.addEventListener('change', () => marcar(+selVers.value, true));
 
 $('texto').addEventListener('click', (e) => {
-  const v = e.target.closest('.v');
-  if (!v) return;
-  const n = +v.dataset.n;
-  const jaMarcado = v.classList.contains('sel');
-  selVers.value = jaMarcado ? 0 : n;
-  marcar(jaMarcado ? 0 : n, false);
+const v = e.target.closest('.v');
+if (!v) return;
+const n = +v.dataset.n;
+const jaMarcado = v.classList.contains('sel');
+selVers.value = jaMarcado ? 0 : n;
+marcar(jaMarcado ? 0 : n, false);
 });
 
 $('copiar').addEventListener('click', copiar);
@@ -925,103 +925,103 @@ $('proximo').addEventListener('click', proximo);
 $('compartilhar').addEventListener('click', () => { $('modal-qr').hidden = false; });
 $('fechar-qr').addEventListener('click', () => { $('modal-qr').hidden = true; });
 $('modal-qr').addEventListener('click', (e) => {
-  if (e.target === $('modal-qr')) $('modal-qr').hidden = true;
+if (e.target === $('modal-qr')) $('modal-qr').hidden = true;
 });
 
 $('menos').addEventListener('click', () => { est.fs = Math.max(14, est.fs - 2); mostrar(false, +selVers.value || 0); });
 $('mais').addEventListener('click', () => { est.fs = Math.min(32, est.fs + 2); mostrar(false, +selVers.value || 0); });
 document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'SELECT') return;
-  if (e.key === 'ArrowLeft') anterior();
-  if (e.key === 'ArrowRight') proximo();
+if (e.target.tagName === 'SELECT') return;
+if (e.key === 'ArrowLeft') anterior();
+if (e.key === 'ArrowRight') proximo();
 });
 
 // ---------- CAPA / SPLASH ----------
 function fecharCapa() {
-  const capa = $('capa');
-  if (!capa.classList.contains('oculta')) {
-    capa.classList.add('oculta');
-    setTimeout(() => { capa.style.display = 'none'; }, 450);
-  }
+const capa = $('capa');
+if (!capa.classList.contains('oculta')) {
+capa.classList.add('oculta');
+setTimeout(() => { capa.style.display = 'none'; }, 450);
+}
 }
 $('capa').addEventListener('click', fecharCapa);
 $('capa').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fecharCapa(); }
+if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fecharCapa(); }
 });
 
 // ---------- BUSCA DE LIVRO ----------
 function normalizar(s) {
-  return s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+return s
+.toLowerCase()
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g, '')
+.replace(/\s+/g, ' ')
+.trim();
 }
 
 (function preencherDatalist() {
-  const dl = $('lista-livros');
-  LIVROS.forEach((nome) => {
-    const o = document.createElement('option');
-    o.value = nome;
-    dl.appendChild(o);
-  });
+const dl = $('lista-livros');
+LIVROS.forEach((nome) => {
+const o = document.createElement('option');
+o.value = nome;
+dl.appendChild(o);
+});
 })();
 
 const MAPA_LIVROS = LIVROS.map((nome, i) => ({ nome, i, chave: normalizar(nome) }));
 
 function buscarLivro(texto) {
-  const t = normalizar(texto);
-  if (!t) return null;
+const t = normalizar(texto);
+if (!t) return null;
 
-  // Referência com capítulo/versículo: "salmos 23", "mateus 5:3"
-  const m = t.match(/^(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/);
-  if (m) {
-    const base = m[1].trim();
-    const cap = parseInt(m[2], 10);
-    const vers = m[3] ? parseInt(m[3], 10) : 0;
-    const achado = MAPA_LIVROS.find((x) => x.chave === base)
-      || MAPA_LIVROS.find((x) => x.chave.startsWith(base));
-    if (achado) return { ...achado, cap, vers };
-  }
+// Referência com capítulo/versículo: "salmos 23", "mateus 5:3"
+const m = t.match(/^(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/);
+if (m) {
+const base = m[1].trim();
+const cap = parseInt(m[2], 10);
+const vers = m[3] ? parseInt(m[3], 10) : 0;
+const achado = MAPA_LIVROS.find((x) => x.chave === base)
+|| MAPA_LIVROS.find((x) => x.chave.startsWith(base));
+if (achado) return { ...achado, cap, vers };
+}
 
-  let achou = MAPA_LIVROS.find((x) => x.chave === t);
-  if (!achou) {
-    const p = MAPA_LIVROS.filter((x) => x.chave.startsWith(t));
-    if (p.length === 1) achou = p[0];
-  }
-  if (!achou) {
-    const c = MAPA_LIVROS.filter((x) => x.chave.includes(t));
-    if (c.length === 1) achou = c[0];
-  }
-  return achou || null;
+let achou = MAPA_LIVROS.find((x) => x.chave === t);
+if (!achou) {
+const p = MAPA_LIVROS.filter((x) => x.chave.startsWith(t));
+if (p.length === 1) achou = p[0];
+}
+if (!achou) {
+const c = MAPA_LIVROS.filter((x) => x.chave.includes(t));
+if (c.length === 1) achou = c[0];
+}
+return achou || null;
 }
 
 async function irParaLivroDigitado() {
-  const campo = $('busca-livro');
-  const achado = buscarLivro(campo.value);
-  if (!achado) {
-    campo.setCustomValidity('Livro não encontrado. Tente "Salmos", "Mateus", "1 Coríntios"...');
-    campo.reportValidity();
-    return;
-  }
-  campo.setCustomValidity('');
-  est.l = achado.i;
-  est.c = achado.cap ? Math.max(0, achado.cap - 1) : 0;
-  campo.value = '';
-  await mostrar(true, 0);
-  if (achado.vers) {
-    selVers.value = achado.vers;
-    marcar(achado.vers, true);
-  }
+const campo = $('busca-livro');
+const achado = buscarLivro(campo.value);
+if (!achado) {
+campo.setCustomValidity('Livro não encontrado. Tente "Salmos", "Mateus", "1 Coríntios"...');
+campo.reportValidity();
+return;
+}
+campo.setCustomValidity('');
+est.l = achado.i;
+est.c = achado.cap ? Math.max(0, achado.cap - 1) : 0;
+campo.value = '';
+await mostrar(true, 0);
+if (achado.vers) {
+selVers.value = achado.vers;
+marcar(achado.vers, true);
+}
 }
 
 $('busca-livro').addEventListener('change', irParaLivroDigitado);
 $('busca-livro').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    irParaLivroDigitado();
-  }
+if (e.key === 'Enter') {
+e.preventDefault();
+irParaLivroDigitado();
+}
 });
 
 // Mostrar conteúdo só depois que a capa for tocada
@@ -1029,7 +1029,7 @@ mostrar(false, 0);
 
 // PWA: service worker
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
 </body>
