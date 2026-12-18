@@ -1043,6 +1043,15 @@ irParaLivroDigitado();
 }
 });
 
+// Capa só na abertura do app; ao recarregar, não volta
+try {
+if (sessionStorage.getItem('capa-vista')) {
+$('capa').style.display = 'none';
+} else {
+sessionStorage.setItem('capa-vista', '1');
+}
+} catch (e) {}
+
 // Mostrar conteúdo só depois que a capa for tocada
 mostrar(false, 0);
 
