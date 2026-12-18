@@ -206,6 +206,24 @@ border-radius: 999px;
 }
 input[type="search"]:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
 
+/* Botão "Palavra" dentro do campo de livro (não muda o tamanho do campo) */
+.campo-busca { position: relative; }
+.campo-busca input[type="search"] { padding-right: 88px; }
+#abrir-busca {
+position: absolute;
+right: 5px;
+top: 50%;
+transform: translateY(-50%);
+min-height: 32px;
+padding: 0 13px;
+font-size: 0.82rem;
+font-weight: 700;
+border: 0;
+border-radius: 999px;
+background: var(--cor);
+color: var(--cor-texto);
+}
+
 /* Versões */
 #painel { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); }
 #painel summary {
@@ -516,6 +534,66 @@ border-color: var(--cor);
 border-radius: 999px;
 }
 
+/* =====================================================
+   TELA DE BUSCA POR PALAVRA
+   ===================================================== */
+#tela-busca {
+position: fixed;
+inset: 0;
+z-index: 11;
+display: flex;
+flex-direction: column;
+background: var(--fundo);
+}
+#tela-busca[hidden] { display: none; }
+.busca-topo {
+display: flex;
+align-items: center;
+gap: 8px;
+padding: calc(env(safe-area-inset-top, 0px) + 10px) var(--lado) 10px;
+background: var(--painel);
+border-bottom: 1px solid var(--linha);
+box-shadow: var(--sombra);
+}
+#busca-voltar {
+flex: none;
+min-height: 42px;
+padding: 0 14px;
+font-size: 0.9rem;
+font-weight: 700;
+border-radius: 999px;
+background: var(--fundo);
+}
+.busca-info { margin: 0; padding: 10px var(--lado) 0; font-size: 0.82rem; line-height: 1.5; color: var(--suave); }
+.busca-total { margin: 0; padding: 2px var(--lado) 8px; font-size: 0.9rem; font-weight: 700; color: var(--ouro); }
+.busca-total:empty { display: none; }
+.busca-lista {
+flex: 1;
+overflow-y: auto;
+overscroll-behavior: contain;
+padding: 0 var(--lado) calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.res {
+display: block;
+width: 100%;
+text-align: left;
+margin: 0 0 8px;
+padding: 12px 14px;
+background: var(--cartao);
+border: 1px solid var(--linha);
+border-radius: 14px;
+font-family: var(--leitura);
+font-size: 1rem;
+line-height: 1.55;
+}
+.res:active { background: var(--realce); }
+.res-ref { display: block; margin-bottom: 4px; font-family: system-ui, sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--ouro); }
+.res .lin { margin: 0 0 4px; }
+.res .lin:last-child { margin-bottom: 0; }
+.res .lin .tag { font-size: 0.7em; }
+.res mark { background: var(--realce); color: inherit; font-weight: 700; border-radius: 3px; box-shadow: inset 0 -2px 0 var(--ouro); }
+#busca-mais { display: block; margin: 12px auto 0; min-width: 160px; font-weight: 700; border-radius: 999px; background: var(--cor); color: var(--cor-texto); border-color: var(--cor); }
+
 @media (prefers-reduced-motion: no-preference) {
 button, select, .v { transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
 }
@@ -536,7 +614,7 @@ button, select, .v { transition: background-color 0.15s, border-color 0.15s, box
 <header>
 <div class="topo">
 <div class="marca-grupo">
-<span class="marca" style="margin-left:5px; font-size: 1.8rem; font-family: 'IM Fell English', Georgia, serif; font-weight: 400;">Bíblia</span>
+<span class="marca" style="margin-left:5px; font-size: 2.0rem; font-family: 'IM Fell English', Georgia, serif; font-weight: 400;">Bíblia</span>
 <img class="marca-img" src="jeova.png" alt="Jeová">
 </div>
 <div class="letra" role="group" aria-label="Tamanho da letra">
@@ -550,11 +628,12 @@ button, select, .v { transition: background-color 0.15s, border-color 0.15s, box
 <button id="t-nt" type="button">Gregas - Iēsoûs</button>
 </div>
 
-<div>
+<div class="campo-busca">
 <label for="busca-livro">Ir para livro (digite o nome)</label>
 <input id="busca-livro" type="search" list="lista-livros"
-placeholder="Buscar livro (ex.: Salmos 23)" autocomplete="off">
+placeholder="Livro (ex.: Salmos 23)" autocomplete="off">
 <datalist id="lista-livros"></datalist>
+<button id="abrir-busca" type="button" aria-label="Buscar uma palavra na Bíblia">Palavra</button>
 </div>
 
 <div>
@@ -607,6 +686,17 @@ Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser qu
 <img src="qrcode.png" alt="QR Code para compartilhar">
 <button id="fechar-qr" type="button">Fechar</button>
 </div>
+</div>
+
+<!-- Tela de busca por palavra -->
+<div id="tela-busca" hidden role="dialog" aria-modal="true" aria-label="Buscar palavra">
+<div class="busca-topo">
+<button id="busca-voltar" type="button" aria-label="Voltar para a leitura">‹ Voltar</button>
+<input id="busca-palavra" type="search" placeholder="Digite uma palavra" autocomplete="off" enterkeyhint="search" aria-label="Palavra para buscar">
+</div>
+<p class="busca-info" id="busca-info"></p>
+<p class="busca-total" id="busca-total" aria-live="polite"></p>
+<div class="busca-lista" id="busca-lista"></div>
 </div>
 
 <script>
@@ -939,7 +1029,9 @@ if (e.target === $('modal-qr')) $('modal-qr').hidden = true;
 $('menos').addEventListener('click', () => { est.fs = Math.max(14, est.fs - 2); mostrar(false, +selVers.value || 0); });
 $('mais').addEventListener('click', () => { est.fs = Math.min(32, est.fs + 2); mostrar(false, +selVers.value || 0); });
 document.addEventListener('keydown', (e) => {
-if (e.target.tagName === 'SELECT') return;
+if (e.key === 'Escape' && !$('tela-busca').hidden) { fecharBusca(); return; }
+if (!$('tela-busca').hidden) return;
+if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
 if (e.key === 'ArrowLeft') anterior();
 if (e.key === 'ArrowRight') proximo();
 });
@@ -1030,6 +1122,213 @@ if (e.key === 'Enter') {
 e.preventDefault();
 irParaLivroDigitado();
 }
+});
+
+// ---------- BUSCA POR PALAVRA ----------
+const POR_PAGINA = 50;
+const BUSCA = { grupos: [], mostrados: 0, pedido: 0, timer: 0, multi: false };
+const indices = {};
+
+// Lista simples de todos os versículos de uma versão, já sem acento e em minúsculas
+function indiceDe(v, d) {
+if (indices[v]) return indices[v];
+const lista = [];
+for (let l = 0; l < d.length; l++) {
+const caps = (d[l] && d[l].chapters) || [];
+for (let c = 0; c < caps.length; c++) {
+const vs = caps[c] || [];
+for (let i = 0; i < vs.length; i++) {
+if (vs[i]) lista.push({ l, c, i, t: vs[i], n: normalizar(vs[i]) });
+}
+}
+}
+indices[v] = lista;
+return lista;
+}
+
+// Recorta o trecho ao redor da palavra e destaca com <mark>
+function trechoComDestaque(texto, termo) {
+const frag = document.createDocumentFragment();
+let norm = '';
+const mapa = [];
+for (let k = 0; k < texto.length; k++) {
+const s = texto[k].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+for (let j = 0; j < s.length; j++) { norm += s[j]; mapa.push(k); }
+}
+let p = norm.indexOf(termo);
+if (p < 0) {
+frag.append(texto.length > 170 ? texto.slice(0, 170) + '…' : texto);
+return frag;
+}
+const faixas = [];
+while (p >= 0) {
+faixas.push([mapa[p], mapa[p + termo.length - 1] + 1]);
+p = norm.indexOf(termo, p + termo.length);
+}
+let a = Math.max(0, faixas[0][0] - 60);
+let b = Math.min(texto.length, faixas[0][1] + 100);
+if (a > 0) {
+const s = texto.indexOf(' ', a);
+if (s > -1 && s < faixas[0][0]) a = s + 1;
+}
+if (b < texto.length) {
+const s = texto.lastIndexOf(' ', b);
+if (s > faixas[0][1]) b = s;
+}
+if (a > 0) frag.append('…');
+let cur = a;
+faixas.forEach(([x, y]) => {
+if (x >= b || y <= cur) return;
+const fim = Math.min(y, b);
+const ini = Math.max(x, cur);
+if (ini > cur) frag.append(texto.slice(cur, ini));
+const m = document.createElement('mark');
+m.textContent = texto.slice(ini, fim);
+frag.append(m);
+cur = fim;
+});
+if (cur < b) frag.append(texto.slice(cur, b));
+if (b < texto.length) frag.append('…');
+return frag;
+}
+
+function msgBusca(txt) {
+const lista = $('busca-lista');
+lista.textContent = '';
+$('busca-total').textContent = '';
+const p = document.createElement('p');
+p.className = 'aviso';
+p.textContent = txt;
+lista.appendChild(p);
+}
+
+function desenharMais() {
+const lista = $('busca-lista');
+const velho = $('busca-mais');
+if (velho) velho.remove();
+const termo = BUSCA.termo;
+const fim = Math.min(BUSCA.grupos.length, BUSCA.mostrados + POR_PAGINA);
+for (let k = BUSCA.mostrados; k < fim; k++) {
+const g = BUSCA.grupos[k];
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'res';
+b.dataset.l = g.l;
+b.dataset.c = g.c;
+b.dataset.i = g.i;
+const ref = document.createElement('span');
+ref.className = 'res-ref';
+ref.textContent = LIVROS[g.l] + ' ' + (g.c + 1) + ':' + (g.i + 1);
+b.appendChild(ref);
+g.achados.forEach((a) => {
+const lin = document.createElement('div');
+lin.className = 'lin c-' + a.v;
+if (BUSCA.multi) {
+const tag = document.createElement('span');
+tag.className = 'tag';
+tag.textContent = INFO[a.v].sigla;
+lin.appendChild(tag);
+}
+lin.appendChild(trechoComDestaque(a.t, termo));
+b.appendChild(lin);
+});
+lista.appendChild(b);
+}
+BUSCA.mostrados = fim;
+const n = BUSCA.grupos.length;
+$('busca-total').textContent = (fim < n ? 'Mostrando ' + fim + ' de ' + n : n + (n === 1 ? ' versículo' : ' versículos'));
+if (fim < n) {
+const m = document.createElement('button');
+m.type = 'button';
+m.id = 'busca-mais';
+m.textContent = 'Ver mais';
+lista.appendChild(m);
+}
+}
+
+async function executarBusca() {
+const meu = ++BUSCA.pedido;
+const termo = normalizar($('busca-palavra').value);
+const vs = est.vs.slice();
+$('busca-info').textContent = 'Em: ' + vs.map((v) => INFO[v].sigla).join(', ') + '. Troque a versão na tela principal.';
+if (termo.length < 3) {
+msgBusca('Digite pelo menos 3 letras.');
+return;
+}
+msgBusca('Buscando…');
+let dados;
+try {
+dados = await Promise.all(vs.map(carregar));
+} catch (e) {
+if (meu !== BUSCA.pedido) return;
+msgBusca('Não deu para abrir ' + e.message + '.json.');
+return;
+}
+if (meu !== BUSCA.pedido) return;
+const mapa = new Map();
+vs.forEach((v, k) => {
+indiceDe(v, dados[k]).forEach((it) => {
+if (!it.n.includes(termo)) return;
+const chave = it.l * 1e6 + it.c * 1e3 + it.i;
+let g = mapa.get(chave);
+if (!g) { g = { chave, l: it.l, c: it.c, i: it.i, achados: [] }; mapa.set(chave, g); }
+g.achados.push({ v, t: it.t });
+});
+});
+BUSCA.termo = termo;
+BUSCA.multi = vs.length > 1;
+BUSCA.grupos = [...mapa.values()].sort((x, y) => x.chave - y.chave);
+BUSCA.mostrados = 0;
+if (!BUSCA.grupos.length) {
+msgBusca('Nada encontrado para "' + $('busca-palavra').value.trim() + '".');
+return;
+}
+$('busca-lista').textContent = '';
+$('busca-lista').scrollTop = 0;
+desenharMais();
+}
+
+function abrirBusca() {
+$('tela-busca').hidden = false;
+if (!$('busca-palavra').value.trim()) {
+$('busca-info').textContent = 'Em: ' + est.vs.map((v) => INFO[v].sigla).join(', ') + '. Troque a versão na tela principal.';
+msgBusca('Digite uma palavra para buscar.');
+}
+$('busca-palavra').focus();
+}
+
+function fecharBusca() {
+clearTimeout(BUSCA.timer);
+$('tela-busca').hidden = true;
+}
+
+async function abrirResultado(l, c, i) {
+fecharBusca();
+est.l = l;
+est.c = c;
+await mostrar(true, 0);
+selVers.value = i + 1;
+marcar(i + 1, true);
+}
+
+$('abrir-busca').addEventListener('click', abrirBusca);
+$('busca-voltar').addEventListener('click', fecharBusca);
+$('busca-palavra').addEventListener('input', () => {
+clearTimeout(BUSCA.timer);
+BUSCA.timer = setTimeout(executarBusca, 450);
+});
+$('busca-palavra').addEventListener('keydown', (e) => {
+if (e.key === 'Enter') {
+e.preventDefault();
+clearTimeout(BUSCA.timer);
+executarBusca();
+e.target.blur();
+}
+});
+$('busca-lista').addEventListener('click', (e) => {
+if (e.target.closest('#busca-mais')) { desenharMais(); return; }
+const r = e.target.closest('.res');
+if (r) abrirResultado(+r.dataset.l, +r.dataset.c, +r.dataset.i);
 });
 
 // Capa só na abertura do app; ao recarregar, não volta
