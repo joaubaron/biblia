@@ -69,51 +69,6 @@ background: var(--fundo);
 }
 body:has(#copiar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 
-/* ---------- Capa / Splash ---------- */
-#capa {
-position: fixed;
-inset: 0;
-z-index: 999;
-display: flex;
-align-items: center;
-justify-content: center;
-background: #000;
-cursor: pointer;
-transition: opacity 0.4s ease, visibility 0.4s;
-}
-#capa.oculta {
-opacity: 0;
-visibility: hidden;
-pointer-events: none;
-}
-#capa img {
-position: absolute;
-inset: 0;
-width: 100%;
-height: 100%;
-max-width: none;
-max-height: none;
-object-fit: cover;
-border-radius: 0;
-box-shadow: none;
-background: transparent;
-margin: 0;
-padding: 0;
-border: none;
-}
-#capa-fallback {
-position: relative;
-z-index: 1;
-display: none;
-flex-direction: column;
-align-items: center;
-gap: 12px;
-color: #fff;
-font-family: var(--leitura);
-text-align: center;
-padding: 32px;
-}
-
 /* cores de cada versão */
 .c-acf { --vc: #17595A; } .c-aa { --vc: #5A4B8A; } .c-arc { --vc: #7A5230; }
 .c-blivre { --vc: #2F6B2A; } .c-nvi { --vc: #A3452A; } .c-nbv { --vc: #9A2F62; }
@@ -601,16 +556,6 @@ button, select, .v { transition: background-color 0.15s, border-color 0.15s, box
 </head>
 <body>
 
-<!-- Tela de capa / splash -->
-<div id="capa" role="button" tabindex="0" aria-label="Toque para abrir as Escrituras">
-<img src="capa.webp" alt="Capa das Escrituras" onerror="this.onerror=null; this.style.display='none'; document.getElementById('capa-fallback').style.display='flex';">
-<div id="capa-fallback">
-<span style="font-size:2.4rem;">📖</span>
-<span style="font-size:1.3rem; font-weight:600;">Escrituras Hebraicas e Gregas</span>
-<span style="font-size:0.9rem; opacity:0.75;">Toque para abrir</span>
-</div>
-</div>
-
 <header>
 <div class="topo">
 <div class="marca-grupo">
@@ -1036,19 +981,6 @@ if (e.key === 'ArrowLeft') anterior();
 if (e.key === 'ArrowRight') proximo();
 });
 
-// ---------- CAPA / SPLASH ----------
-function fecharCapa() {
-const capa = $('capa');
-if (!capa.classList.contains('oculta')) {
-capa.classList.add('oculta');
-setTimeout(() => { capa.style.display = 'none'; }, 450);
-}
-}
-$('capa').addEventListener('click', fecharCapa);
-$('capa').addEventListener('keydown', (e) => {
-if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fecharCapa(); }
-});
-
 // ---------- BUSCA DE LIVRO ----------
 function normalizar(s) {
 return s
@@ -1331,16 +1263,7 @@ const r = e.target.closest('.res');
 if (r) abrirResultado(+r.dataset.l, +r.dataset.c, +r.dataset.i);
 });
 
-// Capa só na abertura do app; ao recarregar, não volta
-try {
-if (sessionStorage.getItem('capa-vista')) {
-$('capa').style.display = 'none';
-} else {
-sessionStorage.setItem('capa-vista', '1');
-}
-} catch (e) {}
-
-// Mostrar conteúdo só depois que a capa for tocada
+// Mostrar conteúdo
 mostrar(false, 0);
 
 // PWA: service worker
